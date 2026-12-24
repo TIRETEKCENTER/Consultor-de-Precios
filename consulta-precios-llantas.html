@@ -8874,7 +8874,7 @@ document.addEventListener('DOMContentLoaded', function(){
       recarga directo desde la red ("?__ver="), así nunca se queda en un ciclo.
    Se revisa: al abrir, cada 5 minutos, al volver a la app y con el botón "Buscar actualización".
    El modo sin internet sigue igual: sw.js abre la última copia guardada. */
-var APP_VERSION = '23/12/2026 19:25';
+var APP_VERSION = '24/12/2026 11:33';
 var APP_CACHE_NAME = 'utl-v5';
 var APP_PAGE_FILE = 'consulta-precios-llantas.html';
 (function(){
@@ -9572,11 +9572,24 @@ function urbTextoCotizacion(){
   }
   return out;
 }
+/* 24/12/2026 (Ricardo): en celular WhatsApp Web no sirve (pide computadora). En Android/iPhone se abre el chat directo con wa.me
+   (funciona aunque el número no esté guardado en contactos); en computadora se sigue usando WhatsApp Web. */
+function urbEsMovil(){
+  try{ if(navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean' && navigator.userAgentData.mobile) return true; }catch(e){}
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent || ''));
+}
+function urbWaUrl(tel, txt){
+  var t = String(tel || '').replace(/\D/g, ''); if(t.length === 10) t = '52' + t; if(t.length < 12) t = '';
+  var q = txt ? encodeURIComponent(txt) : '';
+  if(urbEsMovil()) return 'https://wa.me/' + t + (q ? '?text=' + q : '');
+  return 'https://web.whatsapp.com/send?' + (t ? 'phone=' + t + '&' : '') + (q ? 'text=' + q : '');
+}
+function urbWaAbrir(url){ if(urbEsMovil()) window.open(url, '_blank'); else window.open(url, 'urbWhatsApp'); }
 function urbWaCotizacion(){
   if(!cart.length) return;
   var tel = urbTelCliente(), txt = urbTextoCotizacion();
   // 23/12/2026: abre WhatsApp Web directo en el chat del cliente (misma pestaña que la cotización en imagen).
-  window.open('https://web.whatsapp.com/send?' + (tel ? 'phone=' + tel + '&' : '') + 'text=' + encodeURIComponent(txt), 'urbWhatsApp');
+  urbWaAbrir(urbWaUrl(tel, txt));
 }
 if(typeof window.renderCartPanel === 'function'){
   var _urbRCP = window.renderCartPanel;
@@ -10225,6 +10238,7 @@ function cimgGenerar(){
       document.getElementById('cimgForm').style.display = 'none'; document.getElementById('cimgActs').style.display = 'block';
       var sh = false; try{ sh = !!(navigator.canShare && navigator.canShare({files:[new File([b], cimgNombre, {type:'image/png'})]})); }catch(e){}
       document.getElementById('cimgShare').style.display = sh ? 'block' : 'none';
+      try{ if(urbEsMovil()) document.getElementById('cimgNota').textContent = '"Copiar y abrir WhatsApp" copia la imagen y abre el chat del cliente en WhatsApp (aunque no lo tengas en contactos; si no pusiste número, abre tu lista de chats): mantén presionado el cuadro de mensaje, toca Pegar y envía.'; }catch(e){}
     }, 'image/png');
   });
 }
@@ -10236,11 +10250,14 @@ function cimgCopiar(){
 function cimgWhats(){
   if(!cimgBlob) return;
   var tel = String(document.getElementById('cimgTel').value || '').replace(/\D/g, ''); if(tel.length === 10) tel = '52' + tel;
-  var url = tel ? 'https://web.whatsapp.com/send?phone=' + tel : 'https://web.whatsapp.com/';
+  var movil = urbEsMovil();
+  var cli = String((document.getElementById('cimgCli') || {}).value || '').trim();
+  var saludo = movil ? ((cli ? 'Hola ' + cli + ', t' : 'T') + 'e comparto tu cotización de *Urbiola Llantas*:') : '';
+  var url = urbWaUrl(tel, saludo);
   var pr = null;
   try{ pr = navigator.clipboard.write([new ClipboardItem({'image/png':cimgBlob})]); }catch(e){ pr = Promise.reject(e); }
-  window.open(url, 'urbWhatsApp');
-  pr.then(function(){ showToast('✅ Imagen copiada: en WhatsApp pega con Ctrl + V y envía'); }, function(){ cimgDescargar(); showToast('No se pudo copiar: se descargó la imagen para adjuntarla'); });
+  urbWaAbrir(url);
+  pr.then(function(){ showToast(movil ? '✅ Imagen copiada: en el chat mantén presionado el cuadro de mensaje y toca Pegar' : '✅ Imagen copiada: en WhatsApp pega con Ctrl + V y envía'); }, function(){ cimgDescargar(); showToast('No se pudo copiar: se descargó la imagen para adjuntarla'); });
 }
 /* 23/12/2026 (revisión de la minuta): la misma cotización también en PDF (una hoja del tamaño de la imagen). */
 function cimgPdf(){
@@ -10304,8 +10321,7 @@ function crmLog(tipo, tel, cliente, resumen, piezas, total){
   return crmPost({docType:'cotizacionLog', tipo:tipo, telefono:t.length === 10 ? t : '', cliente:cliente || '', resumen:resumen || '', piezas:piezas || '', total:total || '', vendedor:crmVend(), sucursal:crmSuc()});
 }
 function crmWaUrl(tel, txt){
-  var t = crmTel(tel); if(t.length === 10) t = '52' + t;
-  return 'https://web.whatsapp.com/send?' + (t.length >= 12 ? 'phone=' + t + '&' : '') + (txt ? 'text=' + encodeURIComponent(txt) : '');
+  return urbWaUrl(crmTel(tel), txt);
 }
 /* ---- 1) Copiar cotización y abrir el chat del cliente ---- */
 function crmPintarCopia(){
@@ -10334,7 +10350,7 @@ function crmCopiarChat(){
   if(tel && tel.length !== 10){ alert('El WhatsApp del cliente debe tener 10 dígitos.'); return; }
   if(cli && txt.indexOf(cli) < 0) txt = 'Hola ' + cli + ', te comparto tu cotización:\n\n' + txt;
   copyToClipboard(txt);
-  window.open(crmWaUrl(tel, txt), 'urbWhatsApp');
+  urbWaAbrir(crmWaUrl(tel, txt));
   var sel = (typeof getSelected === 'function' ? getSelected() : []);
   crmLog('Texto', tel, cli, crmResumen(sel), sel.length).then(function(j){ if(j && j.nuevo) showToast('👥 Cliente nuevo guardado en el CRM'); });
 }
@@ -10388,7 +10404,7 @@ function crmBuscar(){
     }).join('');
   });
 }
-function crmChat(i){ var c = crmLst[i]; if(c) window.open(crmWaUrl(c.telefono, ''), 'urbWhatsApp'); }
+function crmChat(i){ var c = crmLst[i]; if(c) urbWaAbrir(crmWaUrl(c.telefono, '')); }
 function crmUsar(i){
   var c = crmLst[i]; if(!c) return; crmCerrar(); crmPintarCopia();
   var t = document.getElementById('crmTel'), n = document.getElementById('crmCli'); if(t) t.value = c.telefono; if(n) n.value = c.nombre || '';
