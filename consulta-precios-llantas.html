@@ -862,6 +862,131 @@ body.welcome-active #revFab{display:none !important;}
 .rev-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;}
 
 </style>
+<style>
+.siva{display:block;font-size:11.5px;font-weight:500;line-height:1.15;color:#94a3b8;text-align:right;margin-top:1px;font-family:inherit}
+.ivatag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:700;background:#334155;color:#e2e8f0;vertical-align:middle}
+.ivatag.cero{background:#14532d;color:#bbf7d0}
+</style>
+<style>
+.urb-prec{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px;font-size:12.5px}
+.urb-prec input{width:104px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13.5px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 6px}
+.urb-prec input.acord{border-color:#f59e0b;color:#fbbf24}
+.urb-prec small{color:var(--muted)}
+.urb-prec .imp{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:700}
+.urb-prec .acb{background:#78350f;color:#fde68a;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
+.urb-prec .rst{color:var(--accent);cursor:pointer;text-decoration:underline;font-size:11.5px}
+.urb-prec .bajo{flex-basis:100%;color:#f87171;font-weight:700;font-size:12px}
+.urb-pbox{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:4px 0 10px}
+.urb-pbox .sw{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer}
+.urb-pbox .sw input{width:18px;height:18px}
+.urb-pbox .tot{margin-top:8px;font-size:13px}
+.urb-pbox .tot div{display:flex;justify-content:space-between;padding:2px 0}
+.urb-pbox .tot .g{font-weight:800;font-size:15px;border-top:1px dashed var(--border);margin-top:3px;padding-top:5px}
+.urb-pbox .nota{font-size:11.5px;color:var(--muted);margin-top:4px}
+.urb-pbox .wa{margin-top:9px;width:100%;background:#16a34a;color:#fff;border:none;border-radius:9px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}
+.urb-pbox .off{font-size:12px;color:var(--muted);margin-top:6px}
+.urb-pbox .tel{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:700}
+.urb-pbox .tel input{flex:1;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:14px}
+#valePrint .urb-vp{margin-top:2px}
+#valePrint .urb-vt div{display:flex;justify-content:space-between}
+#valePrint .urb-vt .g{font-weight:800;font-size:1.1em}
+</style>
+<style>
+.urb-acq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 2px;font-size:12.5px;color:var(--muted)}
+.urb-acq input{width:110px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13.5px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 6px}
+.urb-acq input.on{border-color:#f59e0b;color:#fbbf24}
+.urb-acq .x{color:var(--accent);cursor:pointer;text-decoration:underline;font-size:11.5px}
+.urb-acq .bajo{flex-basis:100%;color:#f87171;font-weight:700;font-size:12px}
+.urb-qsw{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin:8px 0;cursor:pointer}
+.urb-qsw input{width:18px;height:18px}
+</style>
+<style>
+.card-icon.urb-ficon{width:64px;height:64px;min-width:64px;padding:0;display:flex;align-items:center;justify-content:center}
+.urb-foto{width:64px;height:64px;object-fit:contain;background:#fff url(llantas/llanta_generica.jpg) center/contain no-repeat;border-radius:10px;cursor:zoom-in;display:block}
+#urbFotoOv{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:100001;flex-direction:column;gap:10px}
+#urbFotoOv img{max-width:92vw;max-height:78vh;background:#fff;border-radius:14px}
+#urbFotoOv div{color:#fff;font-weight:700;text-align:center;padding:0 12px}
+#urbFotoOv button{background:#fff;color:#111;border:none;border-radius:10px;padding:10px 22px;font-weight:700;font-size:15px}
+</style>
+<style>
+#citasFab{position:fixed;left:16px;bottom:72px;z-index:300;display:none;align-items:center;gap:8px;background:var(--surface2);border:1px solid #38bdf8;color:var(--text);border-radius:50px;padding:10px 16px 10px 13px;font-weight:800;font-size:14.7px;box-shadow:0 4px 18px rgba(0,0,0,.4);cursor:pointer}
+#citasFab .n{background:#38bdf8;color:#04202e;border-radius:999px;padding:1px 8px;font-size:12.5px;display:none}
+body.welcome-active #citasFab{display:none !important}
+#citasOverlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9000;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 10px}
+#citasPanel{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:760px;padding:16px}
+#citasPanel h2{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin-bottom:10px}
+.ct-tabs{display:flex;gap:6px;margin-bottom:12px}.ct-tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:800;cursor:pointer}
+.ct-tabs button.on{background:#0c4a6e;border-color:#38bdf8;color:#e0f2fe}
+.ct-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.ct-chip{padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;font-size:13.5px}
+.ct-chip.on{background:#14532d;border-color:#22c55e;color:#bbf7d0;font-weight:800}
+.ct-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin:4px 0 6px}
+.ct-slot{padding:8px 4px;border-radius:9px;border:1px solid var(--border);background:var(--surface2);text-align:center;cursor:pointer;font-weight:700;font-size:14px;color:var(--text)}
+.ct-slot small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.ct-slot.on{background:#0c4a6e;border-color:#38bdf8;color:#e0f2fe}.ct-slot.full,.ct-slot.past{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.ct-lbl{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 4px}
+.ct-in{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:9px 10px;color:var(--text);font-size:14px;margin-bottom:6px}
+.ct-res{max-height:180px;overflow:auto;border:1px solid var(--border);border-radius:9px;margin-bottom:6px}
+.ct-res div{padding:7px 10px;border-bottom:1px solid var(--border);cursor:pointer;font-size:13px}.ct-res div:hover{background:var(--surface2)}
+.ct-sel{display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:9px;padding:6px 10px;margin-bottom:5px;font-size:13px}
+.ct-sel input{width:52px;text-align:center}.ct-sel b{flex:1}
+.ct-warn{background:#3a2e05;border:1px solid #a16207;color:#fde68a;border-radius:10px;padding:9px 11px;margin:8px 0;font-size:13.5px}
+.ct-btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px;background:#22c55e;color:#04210f}
+.ct-btn.sec{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.ct-card{background:var(--surface2);border:1px solid var(--border);border-left:5px solid #38bdf8;border-radius:12px;padding:10px 12px;margin-bottom:9px}
+.ct-card .t{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+.ct-card .d{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.4}
+.ct-card .a{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ct-card .a button{padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer}
+.ct-st{font-size:11.5px;padding:2px 8px;border-radius:7px;font-weight:800;white-space:nowrap}
+.ct-st.Pendiente{background:#1e3a8a;color:#bfdbfe}.ct-st.Confirmada{background:#14532d;color:#bbf7d0}.ct-st.Atendida{background:#334155;color:#e2e8f0}
+.ct-st.Cancelada,.ct-st.No{background:#7f1d1d;color:#fecaca}
+.ct-card.Atendida,.ct-card.Cancelada,.ct-card.No{opacity:.6}
+</style>
+<style>
+#cimgOv{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9500;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px 10px}
+#cimgPn{background:var(--surface);border:1px solid var(--border);border-radius:16px;width:100%;max-width:620px;padding:16px}
+#cimgPn h2{display:flex;justify-content:space-between;font-size:19px;margin-bottom:10px}
+#cimgPn label{display:block;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:10px 0 4px}
+#cimgPn input,#cimgPn select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:9px 10px;color:var(--text);font-size:14px}
+#cimgPn .row2{display:flex;gap:10px}#cimgPn .row2>div{flex:1}
+#cimgPn .bt{width:100%;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px;background:#e8401c;color:#fff}
+#cimgPn .bt.sec{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+#cimgPn .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#cimgPrev{width:100%;max-height:58vh;object-fit:contain;background:#f4f4f5;border-radius:10px;margin-top:10px;border:1px solid var(--border);display:none}
+#cimgNota{font-size:12.5px;color:var(--muted);margin-top:6px}
+.btn-cimg{background:#e8401c !important;color:#fff !important}
+</style>
+<style>
+#copyArea{flex-wrap:wrap}
+.crm-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;flex:1 1 100%;order:99;box-sizing:border-box;border:1px solid #16a34a;border-radius:12px;padding:10px;background:#14532d22}
+.crm-row .lb{flex:1 1 100%;font-weight:800;font-size:13.5px;color:#86efac}
+.crm-row input{flex:1 1 180px;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px}
+.crm-row .crm-go{flex:1 1 100%;background:#16a34a !important;color:#fff !important;border:none;padding:12px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+#crmOv,#indOv{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100050;display:none;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
+.crm-pn{background:var(--surface,#14151c);color:var(--text,#eee);border:1px solid var(--border,#333);border-radius:16px;width:min(760px,100%);padding:16px 18px}
+.crm-pn h2{margin:0 0 10px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.crm-pn h2 span{cursor:pointer}
+.crm-pn input.q{width:100%;box-sizing:border-box;background:var(--surface2,#1c1d26);color:inherit;border:1px solid var(--border,#333);border-radius:10px;padding:10px 12px;font-size:15px;margin-bottom:10px}
+.crm-it{border:1px solid var(--border,#333);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--surface2,#1c1d26)}
+.crm-it .t{font-weight:800;font-size:15px}.crm-it .d{font-size:12.5px;color:var(--muted,#aaa);margin-top:3px}
+.crm-it .a{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.crm-it .a button,.ind-ch button{background:var(--surface,#14151c);color:inherit;border:1px solid var(--border,#333);border-radius:8px;padding:6px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
+.ind-ch{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.ind-ch button.on{background:#16a34a;color:#fff;border-color:#16a34a}
+.ind-t{width:100%;border-collapse:collapse;font-size:13px}.ind-t th,.ind-t td{padding:7px 6px;border-bottom:1px solid var(--border,#333);text-align:right}
+.ind-t th:first-child,.ind-t td:first-child,.ind-t td:nth-child(2),.ind-t th:nth-child(2){text-align:left}
+.ind-t tr.mas td{background:#14532d55}.ind-t tr.menos td{background:#7f1d1d44}
+.ind-bar{height:7px;border-radius:4px;background:#16a34a;margin-top:3px}
+.ind-tag{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;margin-left:6px}
+.ct-sem{display:inline-block;min-width:26px;text-align:center;border-radius:7px;padding:2px 6px;font-weight:800;font-size:12.5px}
+.ct-week{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.ct-week .dw{flex:1 1 70px;border:1px solid var(--border,#333);border-radius:10px;padding:6px;text-align:center;cursor:pointer;font-size:12px;background:var(--surface2,#1c1d26)}
+.ct-week .dw.on{outline:2px solid #3b82f6}
+.ct-week .dw b{display:block;font-size:11px;color:var(--muted,#aaa);font-weight:700}
+.ct-leg{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;margin:6px 0}
+.ct-tab-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.ct-tab-t td,.ct-tab-t th{padding:6px;border-bottom:1px solid var(--border,#333);text-align:center}
+.ct-tab-t td:first-child,.ct-tab-t th:first-child{text-align:left}
+.ct-kpi{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ct-kpi div{flex:1 1 110px;border:1px solid var(--border,#333);border-radius:10px;padding:8px;text-align:center;font-size:12px;background:var(--surface2,#1c1d26)}
+.ct-kpi b{display:block;font-size:20px}
+</style>
 </head>
 <body>
 
@@ -2855,6 +2980,7 @@ function renderResults(){
     // mostrárselo al vendedor — se ve como que hay stock pero en realidad no se puede vender ni
     // verificar. Ojo: esto NO oculta productos con Existencia Total = 0 (ese caso sigue
     // mostrándose normal, para poder registrar producto negado).
+    if(typeof urbFamOculta === 'function' && urbFamOculta(r)) return false;
     if(searchMode !== 'catalogo' && r.exist > 0 && r.disp === 0 && !r.averif){
       return false;
     }
@@ -3539,7 +3665,7 @@ function renderCard(id, r){
   var badgeHtml = isCatalogo
     ? '<span class="badge catalogo">📘 SOBRE PEDIDO</span>'
     : '<span class="badge '+r.tipo+'">'+tipoTxt(r).toUpperCase()+'</span>';
-  var almEntries = (!isCatalogo && r.alm) ? Object.keys(r.alm).filter(function(k){ return !ALM_NO_VENDIBLES.test(k); }) : []; // 22/12/2026 (Ricardo): no se muestran Cuarentena, Apartado, Consignaciones, Oscar Sánchez/Toca, Apresa ni Agua Buena
+  var almEntries = (!isCatalogo && r.alm) ? Object.keys(r.alm).filter(function(k){ return / \(por confirmar\)$/.test(k) || (typeof urbVeTodo === 'function' && urbVeTodo()) || !ALM_NO_VENDIBLES.test(k); }) : []; // 22/12/2026 (Ricardo): no se muestran Cuarentena, Apartado, Consignaciones, Oscar Sánchez/Toca, Apresa ni Agua Buena
   var almToggle = almEntries.length
     ? ' · <span class="alm-toggle" onclick="toggleAlmDetail(\''+id+'\')">📍 Ver por almacén</span>' +
       '<div class="alm-detail" id="'+id+'_alm" style="display:none">' +
@@ -4974,7 +5100,10 @@ function buildCotizacionText(folio, items, montoTotal, comentarios, cliente, veh
     if(line) out += line+'\n';
   });
   out += LINE+'\n';
-  out += '💲 *Total: $'+Number(montoTotal||0).toFixed(2)+'*\n';
+  var _tot = Number(montoTotal||0), _sub = Math.round(_tot / 1.16 * 100) / 100;
+  out += 'Subtotal: '+fmt(_sub)+'\n';
+  out += 'IVA 16%: '+fmt(Math.round((_tot - _sub) * 100) / 100)+'\n';
+  out += '💲 *Total: '+fmt(_tot)+'* (IVA incluido)\n';
   if(comentarios) out += '\n📝 '+comentarios+'\n';
   return out;
 }
@@ -8745,7 +8874,7 @@ document.addEventListener('DOMContentLoaded', function(){
       recarga directo desde la red ("?__ver="), así nunca se queda en un ciclo.
    Se revisa: al abrir, cada 5 minutos, al volver a la app y con el botón "Buscar actualización".
    El modo sin internet sigue igual: sw.js abre la última copia guardada. */
-var APP_VERSION = '22/12/2026 11:21';
+var APP_VERSION = '23/12/2026 18:30';
 var APP_CACHE_NAME = 'utl-v5';
 var APP_PAGE_FILE = 'consulta-precios-llantas.html';
 (function(){
@@ -9024,6 +9153,1383 @@ function revCambiarStatus(i, status){
 }
 setInterval(function(){ if(loggedInUser) revCargar(); }, 5 * 60 * 1000);
 
+</script>
+<!--MENUS-->
+<style>
+/* ===== Menús (10/12/2026, pruebas): barra lateral en PC y barra inferior en celular.
+   Cada opción llama a la misma función que ya usaba su botón flotante; se muestra solo si ese
+   botón le toca a la clave que entró. Los botones flotantes viejos quedan ocultos. ===== */
+.unav{display:none}
+body.nav-on .unav-side{display:flex}
+body.nav-on .unav-bot{display:flex}
+body.welcome-active .unav,body.welcome-active #uSheet,body.welcome-active #uProx{display:none!important}
+body.nav-on #histFab,body.nav-on #osLinkFab,body.nav-on #pendFab,body.nav-on #adminPendFab,body.nav-on #osHoyFab,
+body.nav-on #reporteMOFab,body.nav-on #revFab,body.nav-on #garFab,body.nav-on #citasFab,body.nav-on #exitFab,body.nav-on #mainTabs{
+  visibility:hidden!important;pointer-events:none!important;transform:translateX(-300vw)!important;position:fixed!important}
+body.nav-on .vendor-row .logout-link{display:none}
+.unav-side{position:fixed;left:0;top:0;bottom:0;width:236px;z-index:450;background:#111115;border-right:1px solid var(--border,#2a2a32);
+  display:none;flex-direction:column;padding:12px 10px;overflow-y:auto;color:var(--text,#e8e8f0)}   /* solo se muestra con body.nav-on */
+.unav-side .u-logo{display:flex;align-items:center;gap:10px;padding:4px 6px 10px}
+.unav-side .u-logo img{height:34px;border-radius:6px}
+.unav-side .u-logo small{display:block;color:var(--muted,#a3a3ba);font-size:11px;font-weight:600;line-height:1.2}
+.unav-side .u-mini{margin-left:auto;background:none;border:0;color:var(--muted,#a3a3ba);font-size:20px;cursor:pointer;padding:4px 6px;border-radius:8px}
+.unav-side .u-mini:hover{background:#1c1c21}
+.u-sec{font-size:10.5px;color:var(--muted,#a3a3ba);font-weight:800;letter-spacing:.1em;padding:12px 8px 4px;text-transform:uppercase}
+.u-it{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:10px;font-weight:700;margin:1px 0;color:#cfd3e0;
+  background:none;border:0;cursor:pointer;text-align:left;font-size:14px;font-family:inherit}
+.u-it:hover{background:#1a1a20}
+.u-it i{font-style:normal;font-size:17px;width:22px;text-align:center;flex:none}
+.u-it .u-n{margin-left:auto;font-size:11px;background:#f97316;color:#1a0a02;border-radius:999px;padding:1px 7px;font-weight:900}
+.u-it .u-soon{margin-left:auto;font-size:10px;color:var(--muted,#a3a3ba);border:1px solid #2a2a32;border-radius:999px;padding:0 6px;font-weight:700}
+.u-it.on{background:#0f2a1a;color:#22c55e;box-shadow:inset 3px 0 0 #22c55e}
+.u-sub{display:block;width:100%;padding:6px 10px 6px 42px;font-size:12.5px;color:var(--muted,#a3a3ba);font-weight:700;border-radius:8px;margin:1px 0;
+  background:none;border:0;cursor:pointer;text-align:left;font-family:inherit}
+.u-sub:hover{color:#e8e8f0}.u-sub.on{color:#22c55e;background:#0c1f14}
+.u-it.u-acc{padding-left:30px}.u-it .u-chev{margin-left:auto;font-style:normal;color:var(--muted,#a3a3ba);font-size:12px}
+body.nav-mini .u-it.u-acc{padding-left:inherit}body.nav-mini .u-it .u-chev{display:none}
+.u-user{margin-top:auto;border-top:1px solid var(--border,#2a2a32);padding:10px 8px 2px;font-size:12px;color:var(--muted,#a3a3ba)}
+.u-user b{color:var(--text,#e8e8f0);display:block;font-size:13px}
+.u-user button{background:none;border:0;color:#fca5a5;font-weight:700;cursor:pointer;padding:4px 0;font-family:inherit;font-size:12.5px;text-decoration:underline}
+/* compacto */
+body.nav-mini .unav-side{width:80px;padding:12px 6px;align-items:center}
+body.nav-mini .unav-side .u-logo img,body.nav-mini .unav-side .u-logo small,body.nav-mini .u-sec,body.nav-mini .u-sub,body.nav-mini .u-user span,body.nav-mini .u-it .u-soon{display:none}
+body.nav-mini .unav-side .u-mini{margin:0 auto}
+body.nav-mini .u-it{flex-direction:column;gap:2px;width:64px;padding:7px 0;font-size:9.5px;text-align:center;position:relative}
+body.nav-mini .u-it .u-n{position:absolute;top:2px;right:6px;margin:0;font-size:9px;padding:0 5px}
+body.nav-mini .u-hr{display:block;width:40px;height:1px;background:#2a2a32;margin:8px auto}
+.u-hr{display:none}
+body.nav-mini .u-user{text-align:center;padding:8px 0 0}
+body.nav-mini .u-bell{font-size:10px;padding:3px 4px;white-space:normal}
+/* celular */
+.unav-bot{position:fixed;left:0;right:0;bottom:0;z-index:460;background:#111115;border-top:1px solid var(--border,#2a2a32);
+  display:flex;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.u-tab{flex:1;background:none;border:0;color:var(--muted,#a3a3ba);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 4px;
+  font-size:11px;font-weight:700;cursor:pointer;position:relative;font-family:inherit;border-top:3px solid transparent}
+.u-tab i{font-style:normal;font-size:21px;line-height:1}
+.u-tab.on{color:#22c55e;border-top-color:#22c55e}
+.u-tab .u-n{position:absolute;top:1px;left:54%;font-size:9.5px;background:#f97316;color:#1a0a02;border-radius:999px;padding:0 5px;font-weight:900}
+#uSheet{position:fixed;inset:0;z-index:455;background:rgba(0,0,0,.55);display:none}
+#uSheet.open{display:block}
+#uSheet .u-panel{position:absolute;left:0;right:0;bottom:0;background:#141417;border-radius:18px 18px 0 0;padding:10px 14px calc(76px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid #2a2a32;max-height:80vh;overflow-y:auto;color:var(--text,#e8e8f0)}
+#uSheet .u-grab{width:44px;height:5px;border-radius:9px;background:#3a3a44;margin:2px auto 8px}
+.u-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.u-card{background:#1c1c21;border:1px solid #2a2a32;border-radius:14px;padding:12px 4px;color:#e8e8f0;font-weight:700;font-size:12.5px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;position:relative;font-family:inherit;min-height:84px;justify-content:center}
+.u-card i{font-style:normal;font-size:24px}
+.u-card .u-n{position:absolute;top:6px;right:8px;font-size:10.5px;background:#f97316;color:#1a0a02;border-radius:999px;padding:0 6px;font-weight:900}
+.u-sheet-user{display:flex;align-items:center;gap:6px;border-top:1px solid #2a2a32;margin-top:12px;padding-top:10px;font-size:13px;color:var(--muted,#a3a3ba)}
+.u-sheet-user b{color:#e8e8f0}.u-sheet-user button{margin-left:auto;background:none;border:0;color:#fca5a5;font-weight:800;cursor:pointer;font-size:13.5px;font-family:inherit}
+/* módulos que vienen */
+#uProx{position:fixed;z-index:440;inset:0;background:var(--bg,#0d0d0f);display:none;align-items:center;justify-content:center;padding:20px}
+#uProx.open{display:flex}
+#uProx .u-box{max-width:440px;text-align:center;background:#141417;border:1px solid #2a2a32;border-radius:18px;padding:26px 22px;color:var(--text,#e8e8f0)}
+#uProx .u-box i{font-style:normal;font-size:46px;display:block}
+#uProx h2{margin:8px 0 6px;font-size:24px}
+#uProx p{color:var(--muted,#a3a3ba);margin:0 0 14px;font-size:14.5px;line-height:1.45}
+#uProx button{background:#22c55e;color:#04140a;border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:15px;font-family:inherit}
+@media (min-width:900px){
+  body.nav-on{padding-left:236px}
+  body.nav-on.nav-mini{padding-left:80px}
+  body.nav-on .unav-bot{display:none}
+  #uProx{left:236px}
+  body.nav-mini #uProx{left:80px}
+}
+@media (max-width:899px){
+  body.nav-on .unav-side{display:none}
+  body.nav-on{padding-bottom:70px}
+  body.nav-on #cartFab{bottom:80px!important}
+  #uProx{bottom:64px}
+}
+</style>
+<nav class="unav unav-side" id="uSide" aria-label="Menú"></nav>
+<nav class="unav unav-bot" id="uBot" aria-label="Menú"></nav>
+<div id="uSheet" onclick="if(event.target===this)uMas(false)"><div class="u-panel" id="uSheetPanel"></div></div>
+<div id="uProx"><div class="u-box"><i id="uProxI"></i><h2 id="uProxT"></h2><p id="uProxP"></p><button type="button" onclick="uIr('llantas')">🛞 Volver a Llantas</button></div></div>
+<script>
+(function(){
+  var LOGO=(document.querySelector('.topbar-logo')||{}).src||'';
+  var vis=function(id){ var e=document.getElementById(id); if(!e) return false; return getComputedStyle(e).display!=='none'; };
+  var num=function(id){ var e=document.getElementById(id); if(!e) return 0;
+    var n=e.querySelector('.n,.badge,.cnt,.count'); var t=n&&getComputedStyle(n).display!=='none'?parseInt(n.textContent,10):NaN;
+    if(!isNaN(t)) return t; var m=/\((\d+)\)|\b(\d+)\b/.exec((e.querySelector('.fl')||e).textContent||''); if(m) return +(m[1]||m[2]);
+    return e.classList.contains('has-pend')?1:0; };
+  // Rines, cámaras y corbatas ya vienen en el inventario de producción: el menú filtra la búsqueda por tipo.
+  var TIPOS={rines:'RIN',camaras:'CAMARA',corbatas:'CORBATA'}, NOMT={rines:'Rines',camaras:'Cámaras',corbatas:'Corbatas'};
+  var MOD={}, tipoMenu='';
+  function aplicaTipo(){
+    var T=tipoMenu?TIPOS[tipoMenu]:'';
+    var sel=document.getElementById('tipoFilterInput');
+    if(sel){ if(T && ![].some.call(sel.options,function(o){ return o.value===T; })){ var op=document.createElement('option'); op.value=T; op.textContent=NOMT[tipoMenu]; sel.appendChild(op); } sel.value=T; }
+    if(typeof setTipoFilter==='function') setTipoFilter(T);
+  }
+  // la búsqueda reinicia los filtros: si se entró por Rines/Cámaras/Corbatas, se vuelve a aplicar el tipo
+  if(typeof window.doSearch==='function'){ var _ds=window.doSearch; window.doSearch=function(){ var r=_ds.apply(this,arguments); if(tipoMenu) aplicaTipo(); return r; }; }
+  document.addEventListener('change',function(e){ if(e.target&&e.target.id==='tipoFilterInput'&&tipoMenu&&e.target.value!==TIPOS[tipoMenu]){ tipoMenu=''; setTimeout(pintar,0); } },true);
+  var actual='llantas', accOpen=false, sheetAcc=false;
+  var ICAM='<svg viewBox="0 0 64 64" width="22" height="22" style="display:block"><defs><radialGradient id="uCamG" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#d1d5db"/><stop offset=".5" stop-color="#6b7280"/><stop offset="1" stop-color="#374151"/></radialGradient></defs><circle cx="32" cy="29" r="24" fill="url(#uCamG)" stroke="#e5e7eb" stroke-width="1.5"/><circle cx="32" cy="29" r="11" fill="#111115" stroke="#9ca3af" stroke-width="1.5"/><rect x="29" y="50" width="6" height="9" rx="1.5" fill="#fbbf24"/><rect x="27.5" y="57.5" width="9" height="4" rx="1.3" fill="#f59e0b"/></svg>';
+  function items(){
+    var u=window.loggedInUser||{}, esAdmin=u.rol==='admin';
+    return [
+      {k:'kiov',i:'🖥️',t:'Ventas del asistente',c:'Asistente',ok:vis('kioFab'),n:num('kioFab'),go:function(){ kioAbrir(); }},
+      {k:'taller',i:'🔧',t:'Taller de Servicio',c:'Taller',ok:vis('mainTabs')&&!esAdmin,go:function(){ uIr('taller'); }},
+      {k:'os',i:'🖨️',t:'Reporte de OS',c:'OS',ok:vis('osHoyFab'),go:function(){ openOSHoy(); }},
+      {k:'pend',i:'📋',t:'Pendientes',c:'Pend.',ok:vis('pendFab'),n:num('pendFab'),go:function(){ openPendientes(); }},
+      {k:'most',i:'🏬',t:'Mostrador',c:'Mostr.',ok:vis('adminPendFab'),n:num('adminPendFab'),go:function(){ openAdminPendientes(); }},
+      {k:'gar',i:'🛡️',t:'Garantías',c:'Garant.',ok:vis('garFab'),n:num('garFab'),go:function(){ garAbrir(); }},
+      {k:'citas',i:'📅',t:'Citas de servicio',c:'Citas',ok:vis('citasFab'),n:num('citasFab'),go:function(){ citasAbrir(); }},
+      {k:'crm',i:'👥',t:'Clientes (CRM)',c:'Clientes',ok:typeof window.crmAbrir==='function'&&!esAdmin&&u.rol!=='rh',go:function(){ crmAbrir(); }},
+      {k:'ind',i:'🏆',t:'Indicador de cotizaciones',c:'Indicador',ok:typeof window.indPuede==='function'&&indPuede(),go:function(){ indAbrir(); }},
+      {k:'rev',i:'🏪',t:'Revendedores',c:'Revend.',ok:vis('revFab'),n:num('revFab'),go:function(){ openRevPedidos(); }},
+      {k:'hist',i:'🕘',t:'Historial',c:'Historial',ok:vis('histFab'),go:function(){ openHistorial(); }},
+      {k:'liga',i:'🔗',t:'Ligar OS',c:'Ligar OS',ok:vis('osLinkFab'),go:function(){ openOSLink(); }},
+      {k:'mo',i:'📊',t:'Reporte de mano de obra',c:'Rep. MO',ok:vis('reporteMOFab'),go:function(){ openReporteMO(); }},
+      {k:'kio',i:'🛞',t:'Abrir el asistente (kiosko)',c:'Kiosko',ok:false,go:function(){ window.open('kiosko/','_blank'); }}
+    ].filter(function(x){ return x.ok; });
+  }
+  function modoLl(){ try{ return window.searchMode||'inventario'; }catch(e){ return 'inventario'; } }
+  function pintar(){
+    var u=window.loggedInUser, appOn=vis('app');
+    var on=!!(u && appOn && u.rol!=='rh');
+    document.body.classList.toggle('nav-on',on);
+    if(!on) return;
+    try{ document.body.classList.toggle('nav-mini',localStorage.getItem('utl_nav_mini')==='1'); }catch(e){}
+    var its=items(), tot=its.reduce(function(a,x){ return a+(x.n||0); },0);
+    if(actual==='llantas'||actual==='taller'||TIPOS[actual]){
+      if(vis('tallerScreen')) actual='taller';
+      else actual=tipoMenu||'llantas';
+    }
+    var ban=document.getElementById('uTipoBan');
+    if(ban){ var tkk=TIPOS[actual]?actual:''; ban.style.display=tkk&&vis('llantasScreen')?'flex':'none'; if(tkk) document.getElementById('uTipoTxt').textContent='Mostrando solo '+NOMT[tkk].toLowerCase()+'. Escribe la medida y presiona Buscar.'; }
+    var m=modoLl(), V=[['llantas','🛞','Llantas']], ACC=[['rines','⚙️','Rines'],['camaras',ICAM,'Cámaras'],['corbatas','⭕','Corbatas']];
+    var enAcc=!!TIPOS[actual], accAb=accOpen||enAcc||document.body.classList.contains('nav-mini');
+    var nm=(u.nombre||''), pu=(u.puesto||'');
+    var h='<div class="u-logo">'+(LOGO?'<img src="'+LOGO+'" alt="Urbiola">':'')+'<small>Consulta de precios</small><button type="button" class="u-mini" title="Menú compacto / completo" onclick="uMini()">☰</button></div>';
+    h+='<div class="u-sec">Cotizar</div>';
+    V.forEach(function(v){
+      h+='<button type="button" class="u-it'+(actual===v[0]?' on':'')+'" onclick="uIr(\''+v[0]+'\')"><i>'+v[1]+'</i><span>'+v[2]+'</span></button>';
+      if(v[0]==='llantas' && actual==='llantas'){
+        h+='<button type="button" class="u-sub'+(m==='inventario'?' on':'')+'" onclick="uLl(\'inventario\')">• Inventario</button>';
+        h+='<button type="button" class="u-sub'+(m==='catalogo'?' on':'')+'" onclick="uLl(\'catalogo\')">• Sobre pedido Michelin / BFG</button>';
+        h+='<button type="button" class="u-sub" onclick="uLl(\'otras\')">• Cotizar otras marcas</button>';
+      }
+    });
+    h+='<button type="button" class="u-it'+(enAcc&&!accAb?' on':'')+'" onclick="uAccToggle()"><i>🧰</i><span>Accesorios</span><i class="u-chev">'+(accAb?'▾':'▸')+'</i></button>';
+    if(accAb) ACC.forEach(function(v){ h+='<button type="button" class="u-it u-acc'+(actual===v[0]?' on':'')+'" onclick="uIr(\''+v[0]+'\')" title="'+v[2]+'"><i>'+v[1]+'</i><span>'+v[2]+'</span></button>'; });
+    if(its.length){
+      h+='<div class="u-hr"></div><div class="u-sec">Taller y seguimiento</div>';
+      its.forEach(function(x){ h+='<button type="button" class="u-it'+(actual===x.k?' on':'')+'" onclick="uAbre(\''+x.k+'\')" title="'+x.t+'"><i>'+x.i+'</i><span>'+(document.body.classList.contains('nav-mini')?x.c:x.t)+'</span>'+(x.n?'<span class="u-n">'+x.n+'</span>':'')+'</button>'; });
+    }
+    var bell=(typeof urbBellHtml==='function')?urbBellHtml():'';
+    h+='<div class="u-user">'+bell+'<span><b>'+esc2(nm)+'</b>'+esc2(pu)+'<br></span><button type="button" onclick="logout()">Salir</button></div>';
+    var side=document.getElementById('uSide'); if(side.innerHTML!==h) side.innerHTML=h;
+    var b='';
+    V.forEach(function(v){ b+='<button type="button" class="u-tab'+(actual===v[0]&&!sheetAcc?' on':'')+'" onclick="uIr(\''+v[0]+'\')"><i>'+v[1]+'</i>'+v[2]+'</button>'; });
+    var abierto=document.getElementById('uSheet').classList.contains('open');
+    var accTab=(abierto&&sheetAcc)||(!abierto&&enAcc);
+    b+='<button type="button" class="u-tab'+(accTab?' on':'')+'" onclick="uAcc()"><i>'+(enAcc?ACC.filter(function(v){ return v[0]===actual; })[0][1]:'🧰')+'</i>'+(enAcc?NOMT[actual]:'Accesorios')+'</button>';
+    b+='<button type="button" class="u-tab'+(abierto&&!sheetAcc?' on':'')+'" onclick="uMas()"><i>'+(abierto?'✕':'☰')+'</i>'+(abierto?'Cerrar':'Más')+(tot&&!abierto?'<span class="u-n">'+tot+'</span>':'')+'</button>';
+    var bot=document.getElementById('uBot'); if(bot.innerHTML!==b) bot.innerHTML=b;
+    var s;
+    if(sheetAcc){
+      s='<div class="u-grab"></div><div class="u-sec" style="padding-left:2px">Accesorios</div><div class="u-grid">';
+      ACC.forEach(function(v){ s+='<button type="button" class="u-card'+(actual===v[0]?' on':'')+'" onclick="uIr(\''+v[0]+'\')"><i style="display:flex;justify-content:center">'+v[1]+'</i>'+v[2]+'</button>'; });
+    } else {
+    s='<div class="u-grab"></div><div class="u-sec" style="padding-left:2px">Taller y seguimiento</div><div class="u-grid">';
+    its.forEach(function(x){ s+='<button type="button" class="u-card" onclick="uAbre(\''+x.k+'\')"><i>'+x.i+'</i>'+x.t+(x.n?'<span class="u-n">'+x.n+'</span>':'')+'</button>'; });
+    }
+    s+='</div><div style="margin-top:10px">'+bell+'</div><div class="u-sheet-user">👤 <b>'+esc2(nm)+'</b> · '+esc2(pu)+'<button type="button" onclick="logout()">Salir</button></div>';
+    var sp=document.getElementById('uSheetPanel'); if(sp.innerHTML!==s) sp.innerHTML=s;
+  }
+  function esc2(t){ return String(t||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  window.uIr=function(k){
+    uMas(false); actual=k;
+    var px=document.getElementById('uProx');
+    px.classList.remove('open');
+    if(typeof switchMainTab==='function') switchMainTab(k==='taller'?'taller':'llantas');
+    if(k!=='taller'){
+      var T=TIPOS[k]||'', antes=tipoMenu;
+      if(T && window.searchMode!=='inventario' && typeof setSearchMode==='function') setSearchMode('inventario');
+      tipoMenu=T?k:'';
+      if(T || antes) aplicaTipo();
+      if(T){ var inp=document.getElementById('medidaInput'); if(inp && window.innerWidth>=900) inp.focus(); }
+    }
+    window.scrollTo(0,0);
+    pintar();
+  };
+  window.uLl=function(m){
+    uIr('llantas');
+    if(m==='otras'){ if(typeof abrirCotAux==='function') abrirCotAux(); return; }
+    if(typeof setSearchMode==='function') setSearchMode(m); pintar();
+    var inp=document.getElementById('medidaInput'); if(inp && window.innerWidth>=900) inp.focus();
+  };
+  window.uAbre=function(k){
+    var x=items().filter(function(i){ return i.k===k; })[0]; if(!x) return;
+    uMas(false); if(k==='taller'){ x.go(); return; }
+    document.getElementById('uProx').classList.remove('open'); if(MOD[actual]) actual='llantas';
+    x.go(); pintar();
+  };
+  window.uMas=function(abrir){
+    var sh=document.getElementById('uSheet'); var a=(abrir===undefined)?(sheetAcc||!sh.classList.contains('open')):abrir;
+    sheetAcc=false; sh.classList.toggle('open',a); pintar();
+  };
+  /* 17/12/2026: Accesorios (Rines, Cámaras, Corbatas) como submenú */
+  window.uAccToggle=function(){ accOpen=!(accOpen||!!TIPOS[actual]); if(!accOpen && TIPOS[actual]) uIr('llantas'); else pintar(); };
+  window.uAcc=function(){ var sh=document.getElementById('uSheet'); var ya=sh.classList.contains('open')&&sheetAcc; sheetAcc=!ya; sh.classList.toggle('open',!ya); pintar(); };
+  window.uMini=function(){ var on=!document.body.classList.contains('nav-mini'); try{ localStorage.setItem('utl_nav_mini',on?'1':'0'); }catch(e){} document.body.classList.toggle('nav-mini',on); pintar(); };
+  (function(){ var sb=document.querySelector('.searchbar'); if(!sb) return; var d=document.createElement('div'); d.id='uTipoBan';
+    d.style.cssText='display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#0f2433;border:1px solid #38bdf8;color:#e8e8f0;border-radius:12px;padding:9px 12px;margin:8px 0;font-weight:700;font-size:14px';
+    d.innerHTML='<span id="uTipoTxt" style="flex:1"></span><button type="button" onclick="uIr(\'llantas\')" style="background:none;border:1px solid #38bdf8;color:#38bdf8;border-radius:999px;padding:4px 12px;font-weight:800;cursor:pointer">Ver todo</button>';
+    sb.parentNode.insertBefore(d,sb); })();
+  setInterval(pintar,1200);
+  document.addEventListener('click',function(){ setTimeout(pintar,60); },true);
+  pintar();
+})();
+</script>
+<!--/MENUS-->
+
+<script>
+/* 15/12/2026 (junta): almacenes visibles para vendedores y regla de domingo. */
+var URB_ALM_PERMITIDOS = ['Matriz (General)','Jacarandas','Morelos 710','Grúas','Zorita','Zorita 2'];
+var URB_ALM_DOMINGO   = ['Jacarandas','Morelos 710'];
+var URB_VEN_TODO      = ['SISTEMAS','JBUM'];
+/* 16/12/2026: el vendedor puede incluir la existencia POR CONFIRMAR (consignas, Toca, Agua Buena). No aplica en domingo. */
+var URB_ALM_PORCONF   = ['Oscar Sánchez/Toca','Consig. Rosendo','Consig. J.Jesús','Agua Buena'];
+function urbInclPorConf(){ try{ return localStorage.getItem('utl_incl_porconf') === '1'; }catch(e){ return false; } }
+function urbSetPorConf(v){ try{ localStorage.setItem('utl_incl_porconf', v ? '1' : '0'); }catch(e){} urbAlmModo = null; if(typeof renderResults === 'function') renderResults(); }
+var urbRelojOff = 0;           // diferencia servidor - equipo (ms)
+function urbSincReloj(){
+  try{
+    fetch(location.href.split('#')[0], {method:'HEAD', cache:'no-store'}).then(function(r){
+      var d = Date.parse(r.headers.get('Date') || ''); if(!isNaN(d)) urbRelojOff = d - Date.now();
+    }).catch(function(){});
+  }catch(e){}
+}
+urbSincReloj(); setInterval(urbSincReloj, 30 * 60 * 1000);
+function urbEsDomingo(){
+  if(window.URB_FORZAR_DOMINGO !== undefined) return !!window.URB_FORZAR_DOMINGO;   // solo para pruebas
+  try{ return new Date(Date.now() + urbRelojOff).toLocaleDateString('en-US', {timeZone:'America/Mexico_City', weekday:'short'}) === 'Sun'; }
+  catch(e){ return new Date().getDay() === 0; }
+}
+function urbVeTodo(){
+  var u = window.loggedInUser || null; if(!u) return false;
+  return URB_VEN_TODO.indexOf(String(u.nombre || '').trim().toUpperCase()) !== -1;
+}
+function urbFamOculta(r){
+  if(searchMode === 'catalogo') return false;
+  if(r._oculto) return true;     // toda su existencia está en almacenes ocultos
+  return !currentTipoFilter && typeof esFamilia === 'function' && esFamilia(r);
+}
+var urbAlmModo = null;
+function urbAplicaAlm(){
+  var todo = urbVeTodo(), dom = !todo && urbEsDomingo();
+  var pc = !todo && !dom && urbInclPorConf();
+  var modo = todo ? 'todo' : (dom ? 'dom' : (pc ? 'pc' : 'normal'));
+  if(modo === urbAlmModo) return; urbAlmModo = modo;
+  var ok = dom ? URB_ALM_DOMINGO : URB_ALM_PERMITIDOS;
+  (datos || []).forEach(function(r){
+    if(!r._o) r._o = {alm:r.alm, exist:r.exist, disp:r.disp, averif:r.averif};
+    var o = r._o;
+    if(todo){ r.alm = o.alm; r.exist = o.exist; r.disp = o.disp; r.averif = o.averif; r._oculto = false; return; }
+    var a = {}, n = 0, v = 0;
+    Object.keys(o.alm || {}).forEach(function(k){
+      if(!(o.alm[k] > 0)) return;
+      if(ok.indexOf(k) !== -1){ a[k] = o.alm[k]; n += o.alm[k]; }
+      else if(pc && URB_ALM_PORCONF.indexOf(k) !== -1){ a[k + ' (por confirmar)'] = o.alm[k]; v += o.alm[k]; }
+    });
+    r.alm = a; r.disp = n; r.averif = v; r.exist = n + v; r._oculto = (o.exist > 0 && n + v === 0);
+  });
+  var b = document.getElementById('urbDomBan');
+  if(!b){
+    var res = document.getElementById('results');
+    if(res){ b = document.createElement('div'); b.id = 'urbDomBan';
+      b.style.cssText = 'display:none;margin:8px 0;padding:10px 12px;border-radius:10px;background:#1e3a8a;color:#fff;font-weight:600;font-size:14px';
+      b.textContent = '📅 Hoy es domingo: solo se muestran existencias de Jacarandas y Morelos 710.';
+      res.parentNode.insertBefore(b, res); }
+  }
+  var sw = document.getElementById('urbPorConfSw');
+  if(!sw){
+    var res2 = document.getElementById('results');
+    if(res2){ sw = document.createElement('label'); sw.id = 'urbPorConfSw';
+      sw.style.cssText = 'display:none;align-items:center;gap:8px;margin:8px 0;padding:9px 12px;border-radius:10px;background:#3a2e05;color:#fde68a;font-weight:600;font-size:13.5px;cursor:pointer;border:1px solid #a16207';
+      sw.innerHTML = '<input type="checkbox" style="width:18px;height:18px"> ⏳ Incluir existencia por confirmar (consignas, Toca, Agua Buena)';
+      sw.querySelector('input').addEventListener('change', function(){ urbSetPorConf(this.checked); });
+      res2.parentNode.insertBefore(sw, res2); }
+  }
+  if(sw){ sw.style.display = (todo || dom) ? 'none' : 'flex'; sw.querySelector('input').checked = urbInclPorConf(); }
+  if(b){
+    b.style.display = (dom || todo) ? 'block' : 'none';
+    b.style.background = todo ? '#7c2d12' : '#1e3a8a';
+    b.textContent = todo ? '👁️ Estás viendo TODOS los almacenes (solo Sistemas y JBUM). Los vendedores solo ven General, Jacarandas, Mor710, Grúas, Zorita y Zorita 2' + (urbEsDomingo() ? '; hoy domingo, solo Jacarandas y Mor710.' : '.')
+                      : '📅 Hoy es domingo: solo se muestran existencias de Jacarandas y Morelos 710.';
+  }
+}
+if(typeof window.renderResults === 'function'){
+  var _urbRR = window.renderResults;
+  window.renderResults = function(){ urbAplicaAlm(); return _urbRR.apply(this, arguments); };
+}
+urbAplicaAlm();
+</script>
+
+<script>
+/* 15/12/2026: IVA visible en tarjetas y cotizaciones. */
+function urbEsAgr(r){ return r && r.tipo === 'AGR'; }
+function urbMx(n){ return '$' + n.toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function urbIvaCard(html, r){
+  if(!r || (typeof esFamilia === 'function' && esFamilia(r))) return html;
+  try{
+    var t = document.createElement('template'); t.innerHTML = html;
+    var agr = urbEsAgr(r);
+    var bd = t.content.querySelector('.badge');
+    if(bd) bd.insertAdjacentHTML('afterend', agr ? '<span class="ivatag cero">IVA 0% · agrícola</span>' : '<span class="ivatag">Precios con IVA</span>');
+    t.content.querySelectorAll('.price-row .val').forEach(function(v){
+      var m = (v.textContent || '').match(/\$\s?[\d,]+(?:\.\d+)?/g); if(!m) return;
+      var n = parseFloat(m[m.length - 1].replace(/[^0-9.]/g, '')); if(!n) return;
+      v.insertAdjacentHTML('beforeend', agr ? '<span class="siva">no lleva IVA</span>' : '<span class="siva">sin IVA ' + urbMx(Math.round(n / 1.16 * 100) / 100) + '</span>');
+    });
+    return t.innerHTML;
+  }catch(e){ return html; }
+}
+if(typeof window.renderCard === 'function'){
+  var _urbRC = window.renderCard;
+  window.renderCard = function(id, r){ return urbIvaCard(_urbRC.apply(this, arguments), r); };
+}
+if(typeof window.buildQuoteText === 'function'){
+  var _urbBQ = window.buildQuoteText;
+  window.buildQuoteText = function(mode, onlyRecs){
+    var out = _urbBQ.apply(this, arguments); if(!out) return out;
+    var sel = onlyRecs || (typeof getSelected === 'function' ? getSelected() : []);
+    var hayAgr = (sel || []).some(urbEsAgr);
+    return out.replace(/\s*$/, '') + '\n\n_Precios en pesos mexicanos, IVA incluido.' + (hayAgr ? ' Llantas agrícolas: IVA 0%.' : '') + '_\n';
+  };
+}
+</script>
+
+<script>
+/* 15/12/2026: precio al cliente en el pedido. */
+var URB_PREC_KEY = 'utl_cart_precios';
+function urbMostrarPrecios(){ try{ return localStorage.getItem(URB_PREC_KEY) !== '0'; }catch(e){ return true; } }
+function urbSetMostrar(v){ try{ localStorage.setItem(URB_PREC_KEY, v ? '1' : '0'); }catch(e){} renderCartPanel(); }
+function urbN(v){ return (typeof v === 'number' && v > 0) ? v : null; }
+function urbR2(n){ return Math.round(n * 100) / 100; }
+function urbRecDe(it){ var c = String(it.clave); return (datos || []).filter(function(x){ return String(x.clave) === c; })[0] || null; }
+function urbFamRango(r){ var fam = famResumenCart(); return rangoPorTotal((fam[famDe(r)] || {tot:0}).tot); }
+function urbPrecioBase(it){
+  var r = urbRecDe(it); if(!r) return null;
+  if(esFamilia(r)) return urbN(famVal(r, 'pub', urbFamRango(r))) || urbN(r.lista);
+  var q = Number(it.cantidad) || 1;
+  if(r.tipo === 'TBR'){ var k = q >= 12 ? 'p4' : (q >= 4 ? 'p2' : 'p1'); return urbN(r[k]) || urbN(r.p1) || urbN(r.lista); }
+  var best = null;
+  (QTY_TIERS[r.tipo] || QTY_TIERS.PCR).forEach(function(t){ if((t.qty || 1) <= q && urbN(r[t.key])) best = r[t.key]; });
+  return best || urbN(r.p1) || urbN(r.lista);
+}
+function urbPrecioRev(it){
+  var r = urbRecDe(it); if(!r) return null;
+  return esFamilia(r) ? urbN(famVal(r, 'rev', urbFamRango(r))) : urbN(r.rev);
+}
+function urbLinea(it){
+  var base = urbPrecioBase(it), rev = urbPrecioRev(it), ac = urbN(it.precioAcordado);
+  var u = ac || base, q = Number(it.cantidad) || 0;
+  return {u:u, base:base, rev:rev, acordado:!!ac, agr:(it.tipo === 'AGR'), bajo:!!(u && rev && u < rev - 0.004), imp:(u ? urbR2(u * q) : null)};
+}
+function urbTotales(lineas){
+  var con = 0, cero = 0, falta = 0;
+  lineas.forEach(function(l){ if(!l.imp){ falta++; return; } if(l.agr) cero += l.imp; else con += l.imp; });
+  var sub16 = urbR2(con / 1.16);
+  return {sub:urbR2(sub16 + cero), iva:urbR2(con - sub16), cero:urbR2(cero), total:urbR2(con + cero), falta:falta};
+}
+function urbTotHtml(t){
+  return '<div><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div>' +
+         '<div><span>IVA 16%</span><span>'+fmt(t.iva)+'</span></div>' +
+         (t.cero ? '<div><span>Agrícolas (IVA 0%)</span><span>'+fmt(t.cero)+'</span></div>' : '') +
+         '<div class="g"><span>TOTAL</span><span>'+fmt(t.total)+'</span></div>';
+}
+function urbSetPrecio(i, v){
+  var it = cart[i]; if(!it) return;
+  var n = parseFloat(String(v).replace(/[^0-9.]/g, '')), base = urbPrecioBase(it);
+  if(!n || n <= 0 || (base && Math.abs(n - base) < 0.005)) delete it.precioAcordado; else it.precioAcordado = urbR2(n);
+  saveCart(); renderCartPanel();
+}
+function urbTelCliente(){
+  var e = document.getElementById('urbPedTel');
+  var t = String((e && e.value) || (document.getElementById('cartClienteWhatsapp') || {}).value || '').replace(/\D/g, '');
+  if(t.length === 10) t = '52' + t;
+  return t;
+}
+function urbTextoCotizacion(){
+  var mostrar = urbMostrarPrecios(), lin = cart.map(urbLinea);
+  var nom = String((document.getElementById('cartClienteNombre') || {}).value || '').trim();
+  var out = (nom ? 'Hola ' + nom + ', te' : 'Te') + ' comparto tu cotización de *Urbiola Llantas*:\n\n';
+  cart.forEach(function(it, i){
+    var l = lin[i];
+    out += '🛞 *' + it.cantidad + ' x ' + (it.desc || (it.medida + ' ' + it.marca + ' ' + it.modelo)) + '*\n';
+    if(mostrar && l.u) out += '   ' + fmt(l.u) + ' c/u = *' + fmt(l.imp) + '*' + (l.agr ? ' _(IVA 0%)_' : '') + '\n';
+  });
+  if(mostrar){
+    var t = urbTotales(lin);
+    out += '━━━━━━━━━━━━━━━\nSubtotal: ' + fmt(t.sub) + '\nIVA 16%: ' + fmt(t.iva) + '\n' + (t.cero ? 'Agrícolas (IVA 0%): ' + fmt(t.cero) + '\n' : '') +
+           '*TOTAL: ' + fmt(t.total) + '*\n_Precios en pesos mexicanos, IVA incluido._\n';
+  }
+  return out;
+}
+function urbWaCotizacion(){
+  if(!cart.length) return;
+  var tel = urbTelCliente(), txt = urbTextoCotizacion();
+  // 23/12/2026: abre WhatsApp Web directo en el chat del cliente (misma pestaña que la cotización en imagen).
+  window.open('https://web.whatsapp.com/send?' + (tel ? 'phone=' + tel + '&' : '') + 'text=' + encodeURIComponent(txt), 'urbWhatsApp');
+}
+if(typeof window.renderCartPanel === 'function'){
+  var _urbRCP = window.renderCartPanel;
+  window.renderCartPanel = function(){
+    var r = _urbRCP.apply(this, arguments);
+    try{
+      var body = document.getElementById('cartItems'); if(!body || !cart.length) return r;
+      var mostrar = urbMostrarPrecios(), lin = cart.map(urbLinea);
+      body.querySelectorAll('.cart-item').forEach(function(el, i){
+        var l = lin[i], info = el.querySelector('.info'); if(!l || !info) return;
+        var h = '<div class="urb-prec">💲 Precio al cliente c/u' +
+          '<input type="number" min="0" step="0.01" inputmode="decimal" class="'+(l.acordado ? 'acord' : '')+'" value="'+(l.u ? l.u.toFixed(2) : '')+'" placeholder="sin precio" onchange="urbSetPrecio('+i+',this.value)" onclick="this.select()">' +
+          (l.acordado ? '<span class="acb">ACORDADO</span><span class="rst" onclick="urbSetPrecio('+i+',\'\')">usar precio definido '+(l.base ? fmt(l.base) : '')+'</span>' : '<small>(precio definido)</small>') +
+          (l.imp ? '<span class="imp">'+fmt(l.imp)+'</span>' : '') +
+          (l.bajo ? '<div class="bajo">⚠️ Está abajo del precio de revendedor ('+fmt(l.rev)+'). Queda registrado.</div>' : '') +
+        '</div>';
+        info.insertAdjacentHTML('beforeend', h);
+      });
+      var t = urbTotales(lin);
+      var box = '<div class="urb-pbox">' +
+        '<label class="sw"><input type="checkbox" '+(mostrar ? 'checked' : '')+' onchange="urbSetMostrar(this.checked)"> 🧾 Mostrar precios en el WhatsApp al cliente</label>' +
+        (mostrar ? '<div class="tot">'+urbTotHtml(t)+'</div><div class="nota">Solo sale el precio al cliente (no lista, MSI ni revendedor). Precios con IVA incluido. El vale de almacén solo lleva precios si marcas «Imprimir precios en el vale».'+(t.falta ? ' ⚠️ '+t.falta+' producto(s) sin precio.' : '')+'</div>'
+                 : '<div class="off">El WhatsApp saldrá SIN precios. Los precios se guardan de todos modos.</div>') +
+        '<div class="tel">📱 WhatsApp del cliente <input id="urbPedTel" type="tel" inputmode="tel" maxlength="15" placeholder="10 dígitos" value="'+escapeHtml(String((document.getElementById('cartClienteWhatsapp') || {}).value || ''))+'" oninput="urbSyncTel(this.value)"></div>' +
+        '<button type="button" class="wa" onclick="urbWaCotizacion()">📲 Mandar cotización por WhatsApp</button>' +
+        '<label class="sw" style="margin-top:10px"><input type="checkbox" '+(urbValePrecios() ? 'checked' : '')+' onchange="urbSetValePrecios(this.checked)"> 🧾 Imprimir precios en el vale</label>' +
+      '</div>';
+      var fam = body.querySelector('.fam-cart');
+      if(fam) fam.insertAdjacentHTML('beforebegin', box); else body.insertAdjacentHTML('beforeend', box);
+    }catch(e){ console.error(e); }
+    return r;
+  };
+}
+if(typeof window.finalizeVale === 'function'){
+  var _urbFV = window.finalizeVale;
+  window.finalizeVale = function(){
+    try{
+      var mostrar = urbMostrarPrecios();
+      cart.forEach(function(it){
+        var l = urbLinea(it);
+        it.precioCliente = l.u || ''; it.importe = l.imp || ''; it.ivaCero = l.agr; it.mostrarPrecio = mostrar; it.precioEnVale = urbValePrecios();
+        it.precioNota = !l.u ? 'Sin precio' : (l.acordado ? (l.bajo ? 'Acordado · abajo de revendedor (' + l.rev + ')' : 'Acordado') : 'Público');
+      });
+    }catch(e){}
+    return _urbFV.apply(this, arguments);
+  };
+}
+/* 15/12/2026 (Ricardo): el vale es solo para control de salidas de almacén — NO lleva precios.
+   Se deja el código por si se ocupa después (URB_PRECIO_EN_VALE = true). */
+/* 23/12/2026 (revisión de la minuta): el vendedor decide en cada pedido si el vale impreso lleva precios. */
+var URB_PRECIO_EN_VALE = true;
+var URB_VALEP_KEY = 'utl_vale_precios';
+function urbValePrecios(){ try{ return localStorage.getItem(URB_VALEP_KEY) === '1'; }catch(e){ return false; } }
+function urbSetValePrecios(v){ try{ localStorage.setItem(URB_VALEP_KEY, v ? '1' : '0'); }catch(e){} }
+function urbSyncTel(v){ var c = document.getElementById('cartClienteWhatsapp'); if(c) c.value = v; }
+if(URB_PRECIO_EN_VALE && typeof window.buildValeHtml === 'function'){
+  var _urbBV = window.buildValeHtml;
+  window.buildValeHtml = function(p, formato){
+    var r = _urbBV.apply(this, arguments);
+    try{
+      var items = (p && p.items) || [];
+      if(!items.some(function(it){ return it.precioEnVale && urbN(Number(it.precioCliente)); })) return r;
+      var el = document.getElementById('valePrint'), divs = el.querySelectorAll('.item');
+      var lin = items.map(function(it){ var u = urbN(Number(it.precioCliente)); return {u:u, imp:(u ? urbR2(u * (Number(it.cantidad) || 0)) : null), agr:!!it.ivaCero}; });
+      divs.forEach(function(d, i){ var l = lin[i]; if(l && l.u) d.insertAdjacentHTML('beforeend', '<div class="urb-vp">'+fmt(l.u)+' c/u · Importe: <b>'+fmt(l.imp)+'</b>'+(l.agr ? ' (IVA 0%)' : '')+'</div>'); });
+      var dv = el.querySelectorAll('.divider'), last = dv[dv.length - 1];
+      if(last) last.insertAdjacentHTML('beforebegin', '<div class="divider"></div><div class="urb-vt">'+urbTotHtml(urbTotales(lin))+'</div><div style="font-size:.85em">Precios con IVA incluido.</div>');
+    }catch(e){ console.error(e); }
+    return r;
+  };
+}
+if(typeof window.openConfirmModal === 'function'){
+  var _urbOC = window.openConfirmModal;
+  window.openConfirmModal = function(){
+    var r = _urbOC.apply(this, arguments);
+    try{
+      var lst = document.getElementById('confirmItemsList');
+      if(lst && urbMostrarPrecios()){
+        var t = urbTotales(cart.map(urbLinea));
+        lst.insertAdjacentHTML('beforeend', '<div class="confirm-item-row"><b>Total al cliente: '+fmt(t.total)+'</b> (IVA incluido)</div>');
+      }
+    }catch(e){}
+    return r;
+  };
+}
+</script>
+
+<script>
+/* 15/12/2026: precio acordado en la cotización rápida. */
+var urbAcordQ = {};
+try{ urbAcordQ = JSON.parse(sessionStorage.getItem('utl_acord_q') || '{}') || {}; }catch(e){ urbAcordQ = {}; }
+function urbGuardaAcq(){ try{ sessionStorage.setItem('utl_acord_q', JSON.stringify(urbAcordQ)); }catch(e){} }
+function urbAcqHtml(r){
+  var v = urbN(urbAcordQ[r.clave]), rev = esFamilia(r) ? null : urbN(r.rev);
+  return '<span>🤝 Precio acordado c/u <small>(opcional)</small></span>' +
+    '<input type="number" min="0" step="0.01" inputmode="decimal" class="'+(v ? 'on' : '')+'" value="'+(v ? v.toFixed(2) : '')+'" placeholder="$" onchange="urbSetAcq(\''+String(r.clave).replace(/'/g, "\\'")+'\',this)" onclick="this.select()">' +
+    (v ? '<span class="x" onclick="urbSetAcq(\''+String(r.clave).replace(/'/g, "\\'")+'\',null)">quitar</span>' : '') +
+    (v && rev && v < rev - 0.004 ? '<div class="bajo">⚠️ Está abajo del precio de revendedor ('+fmt(rev)+').</div>' : '');
+}
+function urbSetAcq(clave, inp){
+  var n = inp ? parseFloat(String(inp.value).replace(/[^0-9.]/g, '')) : 0;
+  if(n > 0) urbAcordQ[clave] = Math.round(n * 100) / 100; else delete urbAcordQ[clave];
+  urbGuardaAcq();
+  var r = (datos || []).concat(typeof catalogoDatos !== 'undefined' ? catalogoDatos : []).filter(function(x){ return String(x.clave) === String(clave); })[0];
+  document.querySelectorAll('.urb-acq[data-clave]').forEach(function(el){ if(el.getAttribute('data-clave') === String(clave) && r) el.innerHTML = urbAcqHtml(r); });
+}
+if(typeof window.renderCard === 'function'){
+  var _urbRC2 = window.renderCard;
+  window.renderCard = function(id, r){
+    var html = _urbRC2.apply(this, arguments);
+    try{
+      var t = document.createElement('template'); t.innerHTML = html;
+      var card = t.content.querySelector('.card'); if(!card) return html;
+      var row = '<div class="urb-acq" data-clave="'+escapeHtml(String(r.clave))+'">'+urbAcqHtml(r)+'</div>';
+      var cr = card.querySelector('.cart-row');
+      if(cr) cr.insertAdjacentHTML('beforebegin', row); else card.insertAdjacentHTML('beforeend', row);
+      return t.innerHTML;
+    }catch(e){ return html; }
+  };
+}
+if(typeof window.addToCart === 'function'){
+  var _urbATC = window.addToCart;
+  window.addToCart = function(id){
+    var n0 = cart.length, r = _urbATC.apply(this, arguments);
+    try{ if(cart.length > n0){ var it = cart[cart.length - 1], v = urbN(urbAcordQ[it.clave]); if(v){ it.precioAcordado = v; saveCart(); } } }catch(e){}
+    return r;
+  };
+}
+/* Orden de los productos igual que buildQuoteText: por medida (orden de aparición) y, dentro, por precio de referencia desc. */
+function urbOrdenQuote(sel){
+  var by = {}, ord = [];
+  sel.forEach(function(r){ if(!by[r.medida]){ by[r.medida] = []; ord.push(r.medida); } by[r.medida].push(r); });
+  var out = [];
+  ord.forEach(function(m){
+    by[m].sort(function(a, b){ var pa = precioReferencia(a), pb = precioReferencia(b); if(pa === null) pa = -Infinity; if(pb === null) pb = -Infinity; return pb - pa; });
+    out = out.concat(by[m]);
+  });
+  return out;
+}
+function urbEsLineaExist(l){ return /Existencia|EXISTENCIA|Sobre pedido \(sin existencia/.test(l); }
+if(typeof window.buildQuoteText === 'function'){
+  var _urbBQ2 = window.buildQuoteText;
+  window.buildQuoteText = function(mode, onlyRecs){
+    var txt = _urbBQ2.apply(this, arguments); if(!txt) return txt;
+    try{
+      var sel = onlyRecs || getSelected(), mostrar = urbMostrarPrecios();
+      var hayAc = sel.some(function(r){ return urbN(urbAcordQ[r.clave]); });
+      if(mostrar && !hayAc) return txt;
+      var orden = urbOrdenQuote(sel.slice()), lines = txt.split('\n'), out = [], k = -1, fin = false, enItem = false, rec = null;
+      for(var i = 0; i < lines.length; i++){
+        var l = lines[i];
+        if(fin){ out.push(l); continue; }
+        if(/^━+$/.test(l) && i + 1 < lines.length && /^⚠️/.test(lines[i + 1])){ fin = true; enItem = false; out.push(l); continue; }
+        if(l === '' ){ enItem = false; out.push(l); continue; }
+        if(/^🛞 \*MEDIDA:/.test(l) || /^━+$/.test(l)){ out.push(l); continue; }
+        if(!/^   /.test(l)){            // encabezado de producto
+          k++; rec = orden[k] || null; enItem = true; out.push(l);
+          var v = rec ? urbN(urbAcordQ[rec.clave]) : null;
+          if(v && mostrar) rec._urbAcLinea = '   🤝 *Precio: '+fmt(v)+' c/u*'+(rec.tipo === 'AGR' ? ' _(IVA 0%)_' : '');
+          else if(rec) rec._urbAcLinea = '';
+          continue;
+        }
+        if(enItem && rec){
+          var v2 = urbN(urbAcordQ[rec.clave]);
+          if(urbEsLineaExist(l)){ out.push(l); }
+          else if(!mostrar || v2){ /* se quita la línea de precio */ }
+          else { out.push(l); continue; }
+          // al terminar las líneas de existencia, va el precio acordado
+          var sig = lines[i + 1] || '';
+          if(rec._urbAcLinea && (!/^   /.test(sig) || !urbEsLineaExist(sig))){ out.push(rec._urbAcLinea); rec._urbAcLinea = ''; }
+          continue;
+        }
+        out.push(l);
+      }
+      var res = out.join('\n');
+      if(!mostrar){
+        res = res.replace('💲 *Precios Unitarios*\n', '').replace(/\n_Precios en pesos mexicanos, IVA incluido\.[^\n]*_\n?/, '\n');
+      }
+      return res;
+    }catch(e){ console.error(e); return txt; }
+  };
+}
+(function(){
+  var ca = document.getElementById('copyArea'); if(!ca) return;
+  var btns = ca.querySelector('.copy-btns'); if(!btns) return;
+  var lb = document.createElement('label'); lb.className = 'urb-qsw';
+  lb.innerHTML = '<input type="checkbox" id="urbQuotePrecios"> 💲 Mostrar precios al cliente en la cotización';
+  btns.parentNode.insertBefore(lb, btns);
+  var cb = lb.querySelector('input'); cb.checked = urbMostrarPrecios();
+  cb.addEventListener('change', function(){ try{ localStorage.setItem(URB_PREC_KEY, cb.checked ? '1' : '0'); }catch(e){} });
+  var _o = window.openCart; if(typeof _o === 'function') window.openCart = function(){ var r = _o.apply(this, arguments); return r; };
+  document.addEventListener('visibilitychange', function(){ cb.checked = urbMostrarPrecios(); });
+  var _rr = window.renderResults; if(typeof _rr === 'function') window.renderResults = function(){ var r = _rr.apply(this, arguments); cb.checked = urbMostrarPrecios(); return r; };
+})();
+</script>
+
+<script>
+/* 15/12/2026: foto por modelo. */
+var URB_FOTO_DIR = 'llantas/', URB_FOTO_GEN = 'llantas/llanta_generica.jpg';
+function urbFotoSlug(marca, modelo){
+  return (String(marca || '') + ' ' + String(modelo || '')).normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+}
+function urbFotoUrl(r){ var s = urbFotoSlug(r.marca, r.modelo); return s ? URB_FOTO_DIR + s + '.jpg' : URB_FOTO_GEN; }
+function urbFotoErr(img){ img.onerror = null; img.src = URB_FOTO_GEN; img.setAttribute('data-gen', '1'); }
+/* 23/12/2026: "candado" — mientras carga ya se ve la genérica (de fondo); si una foto visible no llega en 5 s, se queda la genérica. */
+setInterval(function(){
+  try{
+    var ahora = Date.now(), H = window.innerHeight;
+    document.querySelectorAll('img.urb-foto:not([data-gen])').forEach(function(im){
+      if(im.complete && im.naturalWidth) return;
+      var b = im.getBoundingClientRect(); if(b.bottom < 0 || b.top > H) return;
+      if(!im._t0){ im._t0 = ahora; return; }
+      if(ahora - im._t0 > 5000) urbFotoErr(im);
+    });
+  }catch(e){}
+}, 1000);
+function urbFotoVer(img){
+  var ov = document.getElementById('urbFotoOv');
+  if(!ov){ ov = document.createElement('div'); ov.id = 'urbFotoOv';
+    ov.innerHTML = '<img alt=""><div></div><button type="button">Cerrar</button>';
+    ov.addEventListener('click', function(){ ov.style.display = 'none'; });
+    document.body.appendChild(ov); }
+  ov.querySelector('img').src = img.src;
+  ov.querySelector('div').textContent = img.getAttribute('alt') + (img.getAttribute('data-gen') ? ' · foto pendiente' : '');
+  ov.style.display = 'flex';
+}
+/* 16/12/2026: aviso solo para Sistemas/JBUM con cuántas llantas no tienen foto (según llantas/indice.json que deja el script). */
+var urbFotoIdx = null;
+function urbFotoFaltan(){
+  if(!urbFotoIdx) return [];
+  var tiene = {}; (urbFotoIdx.fotos || []).forEach(function(x){ tiene[x] = 1; });
+  var vistos = {}, out = [];
+  (datos || []).concat(typeof catalogoDatos !== 'undefined' ? catalogoDatos : []).forEach(function(r){
+    if(typeof esFamilia === 'function' && esFamilia(r)) return;
+    var sl = urbFotoSlug(r.marca, r.modelo); if(!sl || vistos[sl]) return; vistos[sl] = 1;
+    if(!tiene[sl]) out.push({marca:r.marca, modelo:r.modelo, archivo:sl + '.jpg'});
+  });
+  return out;
+}
+function urbFotoAviso(){
+  var ve = typeof urbVeTodo === 'function' && urbVeTodo(), el = document.getElementById('urbFotoBan');
+  if(!ve || !urbFotoIdx){ if(el) el.style.display = 'none'; return; }
+  var fal = urbFotoFaltan();
+  if(!el){ var res = document.getElementById('results'); if(!res) return; el = document.createElement('div'); el.id = 'urbFotoBan';
+    el.style.cssText = 'margin:8px 0;padding:9px 12px;border-radius:10px;background:#1e293b;color:#e2e8f0;font-size:13.5px;font-weight:600;border:1px solid #334155';
+    res.parentNode.insertBefore(el, res); }
+  el.style.display = 'block';
+  el.innerHTML = fal.length ? '📷 <b>' + fal.length + '</b> modelo(s) sin foto (índice del ' + escapeHtml(urbFotoIdx.actualizado || '') + '). <span style="cursor:pointer;text-decoration:underline;color:#7dd3fc" onclick="urbFotoVerFaltan()">Ver lista</span> · corre el script de fotos con la app.'
+                           : '📷 Todas las llantas tienen foto (índice del ' + escapeHtml(urbFotoIdx.actualizado || '') + ').';
+}
+function urbFotoVerFaltan(){
+  var fal = urbFotoFaltan(), ov = document.getElementById('urbFotoOv');
+  if(!ov){ urbFotoVer({src:URB_FOTO_GEN, getAttribute:function(){ return ''; }}); ov = document.getElementById('urbFotoOv'); }
+  ov.querySelector('img').style.display = 'none';
+  ov.querySelector('div').innerHTML = '<div style="max-height:60vh;overflow:auto;text-align:left;background:#111;padding:12px;border-radius:10px;font-weight:500;font-size:13px">' +
+    fal.map(function(x){ return escapeHtml(x.marca + ' ' + x.modelo) + ' → <code>' + escapeHtml(x.archivo) + '</code>'; }).join('<br>') + '</div>';
+  ov.style.display = 'flex';
+  ov.addEventListener('click', function f(){ ov.querySelector('img').style.display = ''; ov.removeEventListener('click', f); });
+}
+try{ fetch(URB_FOTO_DIR + 'indice.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.fotos) urbFotoIdx = j; urbFotoAviso(); }).catch(function(){}); }catch(e){}
+if(typeof window.renderResults === 'function'){ var _urbRRf = window.renderResults; window.renderResults = function(){ var r = _urbRRf.apply(this, arguments); urbFotoAviso(); return r; }; }
+if(typeof window.renderCard === 'function'){
+  var _urbRC3 = window.renderCard;
+  window.renderCard = function(id, r){
+    var html = _urbRC3.apply(this, arguments);
+    try{
+      if(!r || (typeof esFamilia === 'function' && esFamilia(r))) return html;
+      var t = document.createElement('template'); t.innerHTML = html;
+      var ic = t.content.querySelector('.card-icon'); if(!ic) return html;
+      var alt = escapeHtml(String(r.marca || '') + ' ' + String(r.modelo || ''));
+      ic.classList.add('urb-ficon');
+      ic.innerHTML = '<img class="urb-foto" loading="lazy" decoding="async" alt="'+alt+'" src="'+urbFotoUrl(r)+'" onerror="urbFotoErr(this)" onclick="urbFotoVer(this)">';
+      return t.innerHTML;
+    }catch(e){ return html; }
+  };
+}
+</script>
+
+<div id="citasFab" onclick="citasAbrir()" title="Citas de servicio"><span>📅</span><span class="fl">Citas</span><span class="n" id="citasFabN"></span></div>
+<div id="citasOverlay" onclick="if(event.target===this)citasCerrar()"><div id="citasPanel">
+  <h2>📅 Citas de servicio <span style="cursor:pointer" onclick="citasCerrar()">✕</span></h2>
+  <div class="ct-tabs"><button type="button" id="ctTabAg" class="on" onclick="citasTab('ag')">📋 Agenda</button><button type="button" id="ctTabNu" onclick="citasTab('nu')">➕ Nueva cita</button></div>
+  <div id="citasBody"></div>
+</div></div>
+
+<script>
+/* 16/12/2026: agenda de citas de servicio. */
+var CITAS_SERVICIOS = ['Instalación de llantas','Alineación','Balanceo','Rotación','Desmontaje/Montaje','Revisión / diagnóstico','Frenos','Suspensión','Cambio de aceite','Otro'];
+var citasCupo = 4, citasCache = {}, citasVista = 'ag', citasDia = '', ctForm = null;
+function citasHoy(){ try{ return new Date().toLocaleDateString('en-CA', {timeZone:'America/Mexico_City'}); }catch(e){ return new Date().toISOString().slice(0,10); } }
+function citasMas(iso, d){ var t = new Date(iso + 'T12:00:00'); t.setDate(t.getDate() + d); return t.toISOString().slice(0,10); }
+function citasHoraMx(){ try{ return new Date().toLocaleTimeString('en-GB', {timeZone:'America/Mexico_City', hour:'2-digit', minute:'2-digit'}); }catch(e){ return '00:00'; } }
+function citasFechaTxt(iso){ var t = new Date(iso + 'T12:00:00'); var d = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][t.getDay()]; var p = iso.split('-'); return d + ' ' + p[2] + '/' + p[1] + '/' + p[0]; }
+function citasSlots(iso){ var dom = new Date(iso + 'T12:00:00').getDay() === 0, fin = dom ? 14 : 18, out = []; for(var hh = 9; hh < fin; hh++){ out.push((hh < 10 ? '0' : '') + hh + ':00'); out.push((hh < 10 ? '0' : '') + hh + ':30'); } return out; }
+function citasVend(){ return (document.getElementById('vendorInput') || {}).value ? document.getElementById('vendorInput').value.trim() : ((window.loggedInUser || {}).nombre || ''); }
+function citasVeTodo(){ return typeof urbVeTodo === 'function' ? urbVeTodo() : false; }
+function citasBranch(){ var v = citasVend(); try{ return getBranch(v) || 'matriz'; }catch(e){ return 'matriz'; } }
+function citasSuc(){ return BRANCH_LABEL[citasBranch()] || 'Matriz'; }
+function citasUrlDe(branch){ var u = branch === 'jacarandas' ? GAS_URL_JACARANDAS : GAS_URL_MATRIZ; return (u && u.indexOf('http') === 0) ? u : ''; }
+function citasUrlSuc(suc){ return citasUrlDe(suc === 'Jacarandas' ? 'jacarandas' : 'matriz'); }
+function citasGet(desde, hasta){
+  var ramas = citasVeTodo() ? ['matriz','jacarandas'] : [citasBranch()];
+  return Promise.all(ramas.map(function(b){
+    var u = citasUrlDe(b); if(!u) return Promise.resolve([]);
+    var qs = 'action=citas&desde=' + desde + '&hasta=' + (hasta || desde) + (citasVeTodo() ? '' : '&sucursal=' + encodeURIComponent(BRANCH_LABEL[b]));
+    return fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + qs).then(function(r){ return r.json(); }).then(function(j){ if(j && j.cupo) citasCupo = j.cupo; return (j && j.citas) || []; }).catch(function(){ return []; });
+  })).then(function(ls){ var all = [].concat.apply([], ls); all.sort(function(a, b){ return (a.fecha + a.hora) < (b.fecha + b.hora) ? -1 : 1; }); return all; });
+}
+function citasPost(url, body){
+  return fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)}).then(function(r){ return r.json(); });
+}
+function citasAbrir(vista){ document.getElementById('citasOverlay').style.display = 'flex'; if(!citasDia) citasDia = citasHoy(); citasTab(vista || 'ag'); }
+function citasCerrar(){ document.getElementById('citasOverlay').style.display = 'none'; }
+function citasTab(v){ citasVista = v; document.getElementById('ctTabAg').classList.toggle('on', v === 'ag'); document.getElementById('ctTabNu').classList.toggle('on', v === 'nu'); v === 'ag' ? citasPintarAgenda() : citasPintarNueva(); }
+function citasDiaChips(sel, fn){
+  var hoy = citasHoy(), man = citasMas(hoy, 1);
+  return '<div class="ct-chips"><span class="ct-chip'+(sel === hoy ? ' on' : '')+'" onclick="'+fn+'(\''+hoy+'\')">Hoy</span>' +
+    '<span class="ct-chip'+(sel === man ? ' on' : '')+'" onclick="'+fn+'(\''+man+'\')">Mañana</span>' +
+    '<input type="date" class="ct-in" style="width:auto;margin:0" value="'+sel+'" min="'+hoy+'" onchange="'+fn+'(this.value)"></div>';
+}
+/* ---------- Agenda ---------- */
+function citasSetDia(d){ citasDia = d; citasPintarAgenda(); }
+function citasPintarAgenda(){
+  var b = document.getElementById('citasBody');
+  b.innerHTML = citasDiaChips(citasDia, 'citasSetDia') + '<div class="ct-lbl">'+citasFechaTxt(citasDia)+(citasVeTodo() ? ' · ambas sucursales' : ' · '+escapeHtml(citasSuc()))+'</div><div id="ctLista">Cargando…</div>';
+  citasGet(citasDia).then(function(ls){
+    citasCache[citasDia] = ls;
+    var el = document.getElementById('ctLista'); if(!el) return;
+    if(!ls.length){ el.innerHTML = '<div class="ct-warn" style="background:var(--surface2);border-color:var(--border);color:var(--muted)">No hay citas para este día.</div><button class="ct-btn" onclick="citasTab(\'nu\')">➕ Agendar una cita</button>'; return; }
+    el.innerHTML = ls.map(function(c, i){
+      var st = c.status.split(' ')[0], cerr = /Atendida|Cancelada|No asist/.test(c.status);
+      var ll = (c.llantas || []).map(function(x){ return x.cant + ' x ' + escapeHtml(x.desc || x.medida || ''); }).join(', ');
+      return '<div class="ct-card '+st+'"><div class="t"><span>🕘 '+escapeHtml(c.hora)+' · '+escapeHtml(c.cliente)+'</span><span class="ct-st '+st+'">'+escapeHtml(c.status)+'</span></div>' +
+        '<div class="d">'+(c.telefono ? '📞 '+escapeHtml(c.telefono)+' · ' : '')+(c.vehiculo ? '🚗 '+escapeHtml(c.vehiculo)+' · ' : '')+(citasVeTodo() ? '📍 '+escapeHtml(c.sucursal)+' · ' : '')+'Agendó: '+escapeHtml(c.vendedor)+'</div>' +
+        (c.servicios ? '<div class="d">🔧 '+escapeHtml(c.servicios)+'</div>' : '') + (ll ? '<div class="d">🛞 '+ll+'</div>' : '') + (c.comentario ? '<div class="d">📝 '+escapeHtml(c.comentario)+'</div>' : '') +
+        (cerr ? (c.actualizo ? '<div class="d">'+escapeHtml(c.status)+' por '+escapeHtml(c.actualizo)+' · '+escapeHtml(c.fechaAct)+'</div>' : '') :
+        (c.recordado ? '<div class="d" style="color:#86efac">🔔 Recordatorio enviado: '+escapeHtml(c.recordado)+'</div>' : '') +
+        '<div class="a">' + (c.telefono ? '<button onclick="citasWa('+i+')">📲 WhatsApp</button><button onclick="citasRecordar('+i+')">🔔 '+(c.recordado ? 'Recordar otra vez' : 'Recordar al cliente')+'</button>' : '') +
+          (c.status === 'Pendiente' ? '<button onclick="citasStatus('+i+',\'Confirmada\')">✅ Confirmó</button>' : '') +
+          '<button onclick="citasAtender('+i+')" style="background:#14532d;color:#bbf7d0;border-color:#22c55e">🔧 Atender → Orden de Servicio</button>' +
+          '<button onclick="citasStatus('+i+',\'No asistió\')">🚫 No asistió</button><button onclick="citasStatus('+i+',\'Cancelada\')">❌ Cancelar</button></div>') + '</div>';
+    }).join('');
+  });
+}
+function citasStatus(i, st, silencio){
+  var c = (citasCache[citasDia] || [])[i]; if(!c) return Promise.resolve();
+  if(!silencio && (st === 'Cancelada' || st === 'No asistió') && !confirm('¿Marcar la cita de '+c.cliente+' ('+c.hora+') como "'+st+'"?')) return Promise.resolve();
+  var u = citasUrlSuc(c.sucursal); if(!u) return Promise.resolve();
+  return citasPost(u, {docType:'actualizarCita', id:c.id, status:st, vendedor:citasVend()}).then(function(j){
+    if(!j || !j.ok){ alert('⚠️ ' + ((j && j.error) || 'No se pudo actualizar')); return; }
+    if(!silencio){ showToast('Cita ' + st.toLowerCase()); citasPintarAgenda(); citasRevisar(); }
+  });
+}
+function citasWa(i){
+  var c = (citasCache[citasDia] || [])[i]; if(!c) return;
+  var tel = String(c.telefono).replace(/\D/g, ''); if(tel.length === 10) tel = '52' + tel;
+  var t = 'Hola ' + c.cliente + ', te confirmamos tu cita en *Urbiola Llantas* (sucursal ' + c.sucursal + ') el *' + citasFechaTxt(c.fecha) + ' a las ' + c.hora + '*' +
+    (c.servicios ? ' para: ' + c.servicios : '') + '.\n¿Nos confirmas tu asistencia? ¡Te esperamos!';
+  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(t), '_blank');
+}
+/* 23/12/2026: recordatorio por cliente — abre WhatsApp con el mensaje y deja registrado quién y cuándo lo mandó. */
+function citasRecordar(i){
+  var c = (citasCache[citasDia] || [])[i]; if(!c) return;
+  var tel = String(c.telefono).replace(/\D/g, ''); if(tel.length === 10) tel = '52' + tel;
+  var cuando = c.fecha === citasHoy() ? '*hoy a las ' + c.hora + '*' : (c.fecha === citasManana() ? '*mañana ' + citasFechaTxt(c.fecha) + ' a las ' + c.hora + '*' : 'el *' + citasFechaTxt(c.fecha) + ' a las ' + c.hora + '*');
+  var t = 'Hola ' + c.cliente + ', te recordamos tu cita en *Urbiola Llantas* (sucursal ' + c.sucursal + ') ' + cuando + (c.servicios ? ' para: ' + c.servicios : '') + '.\nSi necesitas cambiar el horario, contéstanos por aquí. ¡Te esperamos!';
+  window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(t), '_blank');
+  var u = citasUrlSuc(c.sucursal); if(!u) return;
+  citasPost(u, {docType:'recordarCita', id:c.id, vendedor:citasVend()}).then(function(j){
+    if(j && j.ok){ c.recordado = j.recordado; showToast('🔔 Recordatorio registrado'); citasPintarAgenda(); citasRevisar(); }
+  });
+}
+function citasManana(){ var d = new Date(citasHoy() + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+/* Cita -> Orden de Servicio: con llantas va al Pedido (Instalación + OS); sin llantas abre la OS directa. */
+function citasAtender(i){
+  var c = (citasCache[citasDia] || [])[i]; if(!c) return;
+  citasCerrar();
+  var veh = String(c.vehiculo || '').trim().split(/\s+/), anio = /^\d{4}$/.test(veh[veh.length - 1] || '') ? veh.pop() : '';
+  if((c.llantas || []).length){
+    if(cart.length && !confirm('Ya tienes '+cart.length+' producto(s) en el pedido. ¿Agregar las llantas de la cita a ese mismo pedido?')) return;
+    c.llantas.forEach(function(x){ var r = (datos || []).filter(function(d){ return String(d.clave) === String(x.clave); })[0] || x;
+      cart.push({clave:r.clave, medida:r.medida, marca:r.marca, modelo:r.modelo, desc:r.desc, tipo:r.tipo, cantidad:Number(x.cant) || 1}); });
+    saveCart(); renderCartFab(); openCart();
+    var sel = document.getElementById('solicitudParaSelect'); if(sel){ sel.value = INSTALL_REASON; toggleClienteFields(); }
+    var set = function(id, v){ var e = document.getElementById(id); if(e && v) e.value = v; };
+    set('cartClienteNombre', c.cliente); set('cartClienteWhatsapp', String(c.telefono).replace(/\D/g, ''));
+    set('cartComentario', ('Cita ' + c.hora + ' ' + c.cliente).slice(0, 34)); if(typeof updateComentarioCounter === 'function') updateComentarioCounter();
+    set('cartModeloVeh', veh.slice(1).join(' ')); set('cartAnioVeh', anio);
+    showToast('🛞 Llantas de la cita en el pedido: revisa y genera el vale con su Orden de Servicio');
+  } else {
+    abrirOSRDirecta();
+    var s2 = function(id, v){ var e = document.getElementById(id); if(e) e.value = v || ''; };
+    s2('osrDirCliente', c.cliente); s2('osrDirTelefono', c.telefono); s2('osrDirMarcaVeh', veh[0] || ''); s2('osrDirSubmarcaVeh', veh.slice(1).join(' ')); s2('osrDirAnioVeh', anio);
+    s2('osrDirComentarios', ('Cita ' + c.hora + '. ' + (c.servicios || '') + (c.comentario ? ' · ' + c.comentario : '')).trim());
+    (typeof OSR_DIR_SERVICIOS !== 'undefined' ? OSR_DIR_SERVICIOS : []).forEach(function(n, k){
+      if(new RegExp(n.split('/')[0], 'i').test(c.servicios || '')){ var ch = document.getElementById('osrDirServChk_' + k); if(ch){ ch.checked = true; } } });
+    if(typeof calcOsrDirGrandTotal === 'function') calcOsrDirGrandTotal();
+  }
+  citasStatus(i, 'Atendida', true).then(function(){ citasRevisar(); });
+}
+/* ---------- Nueva cita ---------- */
+function ctNuevo(){ return {fecha:citasHoy(), hora:'', cliente:'', telefono:'', vehiculo:'', servicios:[], llantas:[], comentario:'', busca:''}; }
+function ctLeer(){ if(!ctForm) return; ['cliente','telefono','vehiculo','comentario'].forEach(function(k){ var e = document.getElementById('ctF_' + k); if(e) ctForm[k] = e.value; }); }
+function citasPintarNueva(keep){
+  if(!ctForm || !keep) ctForm = ctForm && keep ? ctForm : ctNuevo();
+  var f = ctForm, b = document.getElementById('citasBody');
+  b.innerHTML = '<div class="ct-lbl">Fecha</div>' + citasDiaChips(f.fecha, 'ctSetFecha') +
+    '<div class="ct-lbl">Hora <span style="text-transform:none;font-weight:500">(cupo '+citasCupo+' por horario · '+escapeHtml(citasSuc())+')</span></div><div id="ctSlots">Cargando horarios…</div>' +
+    '<div class="ct-lbl">Cliente *</div><input class="ct-in" id="ctF_cliente" value="'+escapeHtml(f.cliente)+'" placeholder="Nombre del cliente">' +
+    '<div class="ct-lbl">Teléfono / WhatsApp *</div><input class="ct-in" id="ctF_telefono" type="tel" maxlength="15" value="'+escapeHtml(f.telefono)+'" placeholder="Ej. 7771234567">' +
+    '<div class="ct-lbl">Vehículo</div><input class="ct-in" id="ctF_vehiculo" value="'+escapeHtml(f.vehiculo)+'" placeholder="Ej. Nissan Versa 2018">' +
+    '<div class="ct-lbl">Servicio</div><div class="ct-chips">' + CITAS_SERVICIOS.map(function(s){ return '<span class="ct-chip'+(f.servicios.indexOf(s) >= 0 ? ' on' : '')+'" onclick="ctTogServ(\''+s+'\')">'+escapeHtml(s)+'</span>'; }).join('') + '</div>' +
+    '<div class="ct-lbl">Llantas del inventario (opcional)</div><input class="ct-in" id="ctF_busca" value="'+escapeHtml(f.busca)+'" placeholder="Escribe la medida, ej. 205/55R16" oninput="ctBuscar(this.value)"><div id="ctRes"></div><div id="ctSel"></div>' +
+    '<div class="ct-lbl">Comentario libre</div><textarea class="ct-in" id="ctF_comentario" rows="2" placeholder="Ej. trae sus propias llantas, revisar ruido al frenar…">'+escapeHtml(f.comentario)+'</textarea>' +
+    '<div id="ctMsg"></div><button class="ct-btn" onclick="ctGuardar()">📅 Agendar cita</button>';
+  ctPintarSel(); if(f.busca) ctBuscar(f.busca); ctPintarSlots();
+}
+function ctSetFecha(d){ ctLeer(); ctForm.fecha = d; ctForm.hora = ''; citasPintarNueva(true); }
+function ctTogServ(s){ ctLeer(); var k = ctForm.servicios.indexOf(s); k >= 0 ? ctForm.servicios.splice(k, 1) : ctForm.servicios.push(s); citasPintarNueva(true); }
+function ctPintarSlots(){
+  var f = ctForm, suc = citasSuc();
+  citasGet(f.fecha).then(function(ls){
+    var el = document.getElementById('ctSlots'); if(!el || ctForm !== f) return;
+    var uso = {}; ls.forEach(function(c){ if(c.sucursal === suc && !/Cancelada|No asist/.test(c.status)) uso[c.hora] = (uso[c.hora] || 0) + 1; });
+    var hoy = citasHoy(), ahora = citasHoraMx(), libres = 0;
+    var h = '<div class="ct-slots">' + citasSlots(f.fecha).map(function(s){
+      var lib = citasCupo - (uso[s] || 0), past = f.fecha === hoy && s <= ahora, full = lib <= 0;
+      if(!past && !full) libres++;
+      return '<div class="ct-slot'+(f.hora === s ? ' on' : '')+(full ? ' full' : '')+(past ? ' past' : '')+'" onclick="'+(past || full ? '' : 'ctSetHora(\''+s+'\')')+'">'+s+'<small>'+(past ? 'ya pasó' : (full ? 'lleno' : lib + ' libre' + (lib > 1 ? 's' : '')))+'</small></div>';
+    }).join('') + '</div>';
+    if(!libres) h += '<div class="ct-warn">No quedan horarios para este día. <b style="cursor:pointer;text-decoration:underline" onclick="ctSetFecha(\''+citasMas(f.fecha, 1)+'\')">Ver horarios de mañana →</b></div>';
+    el.innerHTML = h;
+  });
+}
+function ctSetHora(s){ ctLeer(); ctForm.hora = s; document.querySelectorAll('#ctSlots .ct-slot').forEach(function(e){ e.classList.toggle('on', e.firstChild.textContent === s); }); }
+function ctBuscar(q){
+  ctForm.busca = q; var el = document.getElementById('ctRes'); if(!el) return;
+  var n = (typeof norm === 'function') ? norm(q) : q.toLowerCase().replace(/[^0-9a-z]/g, '');
+  if(!q || q.length < 3){ el.innerHTML = ''; return; }
+  var ls = (datos || []).filter(function(r){ return r.disp > 0 && ((typeof norm === 'function' ? norm(r.medida) : '') === n || String(r.desc).toLowerCase().indexOf(q.toLowerCase()) >= 0); }).slice(0, 25);
+  el.innerHTML = ls.length ? '<div class="ct-res">' + ls.map(function(r){ return '<div onclick="ctAddLl(\''+String(r.clave).replace(/'/g, "\\'")+'\')">➕ '+escapeHtml(r.desc)+' <small style="color:var(--muted)">· '+r.disp+' disp.</small></div>'; }).join('') + '</div>' : '<div class="d" style="color:var(--muted);font-size:12.5px;margin-bottom:6px">Sin resultados con existencia.</div>';
+}
+function ctAddLl(clave){
+  var r = (datos || []).filter(function(d){ return String(d.clave) === String(clave); })[0]; if(!r) return;
+  var ya = ctForm.llantas.filter(function(x){ return x.clave === r.clave; })[0];
+  if(ya) ya.cant++; else ctForm.llantas.push({clave:r.clave, medida:r.medida, marca:r.marca, modelo:r.modelo, desc:r.desc, tipo:r.tipo, cant:4 > r.disp ? r.disp : 4});
+  ctPintarSel();
+}
+function ctPintarSel(){
+  var el = document.getElementById('ctSel'); if(!el) return;
+  el.innerHTML = ctForm.llantas.map(function(x, k){ return '<div class="ct-sel"><b>'+escapeHtml(x.desc)+'</b>x <input type="number" min="1" value="'+x.cant+'" onchange="ctForm.llantas['+k+'].cant=Math.max(1,parseInt(this.value)||1)"><span style="cursor:pointer;color:#f87171" onclick="ctForm.llantas.splice('+k+',1);ctPintarSel()">✕</span></div>'; }).join('');
+}
+function ctGuardar(){
+  ctLeer(); var f = ctForm, msg = document.getElementById('ctMsg');
+  var tel = String(f.telefono).replace(/\D/g, '');
+  var falta = !f.hora ? 'Elige la hora.' : (!f.cliente.trim() ? 'Escribe el nombre del cliente.' : (tel.length < 10 ? 'Escribe un teléfono de 10 dígitos.' : (!f.servicios.length && !f.llantas.length && !f.comentario.trim() ? 'Indica el servicio, las llantas o un comentario.' : '')));
+  if(falta){ msg.innerHTML = '<div class="ct-warn">⚠️ ' + falta + '</div>'; return; }
+  var u = citasUrlDe(citasBranch()); if(!u){ msg.innerHTML = '<div class="ct-warn">⚠️ Esta sucursal no tiene conexión configurada.</div>'; return; }
+  var body = {docType:'citaServicio', fecha:f.fecha, hora:f.hora, sucursal:citasSuc(), cliente:f.cliente.trim(), telefono:tel, vehiculo:f.vehiculo.trim(),
+    servicios:f.servicios.join(', '), llantas:f.llantas, comentario:f.comentario.trim(), vendedor:citasVend()};
+  msg.innerHTML = '<div class="ct-warn" style="background:var(--surface2);border-color:var(--border);color:var(--muted)">Guardando…</div>';
+  citasPost(u, body).then(function(j){
+    if(j && j.ok){ showToast('📅 Cita agendada: ' + citasFechaTxt(f.fecha) + ' ' + f.hora); citasDia = f.fecha; ctForm = null; citasTab('ag'); citasRevisar(); return; }
+    if(j && j.lleno){ msg.innerHTML = '<div class="ct-warn">⚠️ Se llenó el horario de las '+f.hora+'. <b style="cursor:pointer;text-decoration:underline" onclick="ctForm.fecha=\''+citasMas(f.fecha, 1)+'\';citasPintarNueva(true);">Agendar el mismo horario mañana →</b></div>'; ctPintarSlots(); return; }
+    msg.innerHTML = '<div class="ct-warn">⚠️ ' + escapeHtml((j && j.error) || 'No se pudo guardar') + '</div>';
+  }).catch(function(){ msg.innerHTML = '<div class="ct-warn">⚠️ Sin conexión. Intenta de nuevo.</div>'; });
+}
+/* ---------- Botón y aviso de citas del día ---------- */
+function citasPintarFab(){
+  var fab = document.getElementById('citasFab'), u = window.loggedInUser, app = document.getElementById('app');
+  var on = !!(u && u.rol !== 'rh' && (!app || getComputedStyle(app).display !== 'none'));
+  if(fab) fab.style.display = on ? 'flex' : 'none';
+  return on;
+}
+function citasRevisar(){
+  if(!citasPintarFab()) return;
+  var hoy = citasHoy();
+  citasGet(hoy).then(function(ls){
+    var act = ls.filter(function(c){ return /Pendiente|Confirmada/.test(c.status); });
+    var n = document.getElementById('citasFabN'); if(n){ n.textContent = act.length; n.style.display = act.length ? 'inline' : 'none'; }
+    // 23/12/2026: además, aviso diario de las citas de MAÑANA que no tienen recordatorio.
+    citasGet(citasManana()).then(function(lm){
+      var sinRec = lm.filter(function(c){ return /Pendiente|Confirmada/.test(c.status) && !c.recordado && c.telefono; });
+      var k2 = 'utl_citas_rec_' + hoy + '_' + citasVend(), v2 = 0; try{ v2 = +(sessionStorage.getItem(k2) || 0); }catch(e){}
+      if(!sinRec.length || sinRec.length <= v2) return;
+      try{ sessionStorage.setItem(k2, sinRec.length); }catch(e){}
+      var txt = sinRec.slice(0, 3).map(function(c){ return c.hora + ' ' + c.cliente; }).join(' · ');
+      var ir = function(){ citasDia = citasManana(); citasAbrir('ag'); };
+      if(typeof urbAviso === 'function') urbAviso('cita', '🔔 Citas de mañana por recordar: ' + sinRec.length, txt, ir);
+      else if(typeof showToast === 'function') showToast('🔔 Citas de mañana por recordar: ' + sinRec.length + ' — ' + txt);
+    }).catch(function(){});
+    var key = 'utl_citas_aviso_' + hoy + '_' + citasVend();
+    var visto = 0; try{ visto = +(sessionStorage.getItem(key) || 0); }catch(e){}
+    if(act.length && act.length > visto && typeof urbAviso === 'function'){
+      try{ sessionStorage.setItem(key, act.length); }catch(e){}
+      urbAviso('cita', '📅 Citas de hoy: ' + act.length, act.slice(0, 3).map(function(c){ return c.hora + ' ' + c.cliente; }).join(' · '), function(){ citasDia = hoy; citasAbrir('ag'); });
+    } else if(act.length && act.length > visto && typeof showToast === 'function'){
+      // 23/12/2026: en la app real no hay avisos con tono; se usa el aviso normal de la app.
+      try{ sessionStorage.setItem(key, act.length); }catch(e){}
+      showToast('📅 Citas de hoy: ' + act.length + ' — ' + act.slice(0, 3).map(function(c){ return c.hora + ' ' + c.cliente; }).join(' · '));
+    }
+  });
+}
+if(typeof window.showApp === 'function'){ var _ctSA = window.showApp; window.showApp = function(){ var r = _ctSA.apply(this, arguments); setTimeout(citasRevisar, 1500); return r; }; }
+setTimeout(citasRevisar, 2500); setInterval(citasRevisar, 10 * 60 * 1000);
+document.addEventListener('click', function(){ setTimeout(citasPintarFab, 50); }, true);
+</script>
+
+<div id="cimgOv" onclick="if(event.target===this)cimgCerrar()"><div id="cimgPn">
+  <h2>📷 Cotización en imagen <span style="cursor:pointer" onclick="cimgCerrar()">✕</span></h2>
+  <div id="cimgForm">
+    <div id="cimgResumen" style="font-size:13.5px;color:var(--muted)"></div>
+    <div class="row2"><div><label>Cliente (opcional)</label><input id="cimgCli" placeholder="Ej. Juan Rosas"></div>
+    <div><label>Vehículo (opcional)</label><input id="cimgVeh" placeholder="Ej. Nissan Versa 2018"></div></div>
+    <label>WhatsApp del cliente (opcional)</label><input id="cimgTel" type="tel" maxlength="15" placeholder="Ej. 7771234567 · para abrir su chat directo">
+    <div class="row2"><div><label>Piezas por llanta</label><input id="cimgPzas" type="number" min="1" value="4"></div>
+    <div><label>Vigencia (días)</label><input id="cimgVig" type="number" min="1" value="3"></div></div>
+    <label>Llanta recomendada (opcional)</label><select id="cimgRec"></select>
+    <button class="bt" onclick="cimgGenerar()">Generar imagen</button>
+  </div>
+  <div id="cimgActs" style="display:none">
+    <button class="bt" style="background:#16a34a" onclick="cimgWhats()">🟢 Copiar y abrir WhatsApp</button>
+    <div class="acts">
+    <button class="bt" onclick="cimgCopiar()">📋 Copiar imagen</button>
+    <button class="bt sec" onclick="cimgDescargar()">⬇️ Descargar</button>
+    <button class="bt sec" onclick="cimgPdf()">📄 PDF</button></div>
+    <button class="bt sec" id="cimgShare" onclick="cimgCompartir()" style="display:none">📲 Compartir (WhatsApp…)</button>
+    <button class="bt sec" onclick="cimgEditar()">✏️ Cambiar datos</button>
+    <div id="cimgNota">"Copiar y abrir WhatsApp" copia la imagen y abre WhatsApp Web en el chat del cliente (o en tu lista de chats si no pusiste número): solo pega con Ctrl + V y envía.</div></div>
+  <img id="cimgPrev" alt="Cotización">
+</div></div>
+
+<script>
+/* 17/12/2026: cotización en imagen. */
+var cimgSel = [], cimgBlob = null, cimgNombre = '';
+function cimgMed(m){ return String(m || '').replace(/^(\d{3})\s+(\d{2})\s*(Z?R)\s*(\d)/i, '$1/$2 $3$4'); }
+function cimgMx(n){ return '$' + Number(n).toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function cimgPrecio(r, q){
+  var ac = (typeof urbAcordQ !== 'undefined') ? Number(urbAcordQ[r.clave]) : 0;
+  if(ac > 0) return {u:ac, ac:true};
+  var n = function(v){ return (typeof v === 'number' && v > 0) ? v : null; };
+  if(typeof esFamilia === 'function' && esFamilia(r)) return {u:n(famVal(r, 'pub', rangoPorTotal(q))) || n(r.lista)};
+  if(r.tipo === 'TBR'){ var k = q >= 12 ? 'p4' : (q >= 4 ? 'p2' : 'p1'); return {u:n(r[k]) || n(r.p1) || n(r.lista)}; }
+  var best = null; (QTY_TIERS[r.tipo] || QTY_TIERS.PCR).forEach(function(t){ if((t.qty || 1) <= q && n(r[t.key])) best = r[t.key]; });
+  return {u:best || n(r.p1) || n(r.lista)};
+}
+function cimgAbrir(){
+  cimgSel = (typeof getSelected === 'function' ? getSelected() : []).slice();
+  if(!cimgSel.length){ alert('Selecciona al menos una llanta.'); return; }
+  if(cimgSel.length > 8){ alert('La imagen admite hasta 8 llantas y tienes ' + cimgSel.length + ' palomeadas. Toca "Deseleccionar todo" y palomea solo las que quieras enviar.'); return; }
+  var meds = {}; cimgSel.forEach(function(r){ meds[r.medida] = 1; });
+  document.getElementById('cimgResumen').textContent = cimgSel.length + ' llanta(s) · ' + Object.keys(meds).length + ' medida(s): ' + Object.keys(meds).map(cimgMed).join(', ');
+  document.getElementById('cimgRec').innerHTML = '<option value="">Ninguna</option>' + cimgSel.map(function(r, k){ return '<option value="'+k+'">'+escapeHtml(r.marca + ' ' + r.modelo + ' · ' + r.medida)+'</option>'; }).join('');
+  try{ var v = localStorage.getItem('utl_cimg_vig'); if(v) document.getElementById('cimgVig').value = v; }catch(e){}
+  cimgEditar(); document.getElementById('cimgOv').style.display = 'flex';
+}
+function cimgCerrar(){ document.getElementById('cimgOv').style.display = 'none'; }
+function cimgEditar(){ document.getElementById('cimgForm').style.display = 'block'; document.getElementById('cimgPrev').style.display = 'none'; document.getElementById('cimgActs').style.display = 'none'; }
+function cimgCargar(src){ return new Promise(function(ok){ var im = new Image(); im.onload = function(){ ok(im); }; im.onerror = function(){ ok(null); }; im.src = src; }); }
+function cimgRR(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function cimgFit(c, t, max){ if(c.measureText(t).width <= max) return t; while(t.length > 3 && c.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; }
+function cimgLineas(c, t, max){ var ws = String(t).split(' '), out = [], l = ''; ws.forEach(function(w){ var p = l ? l + ' ' + w : w; if(c.measureText(p).width > max && l){ out.push(l); l = w; } else l = p; }); if(l) out.push(l); return out; }
+function cimgGenerar(){
+  var cli = document.getElementById('cimgCli').value.trim(), veh = document.getElementById('cimgVeh').value.trim();
+  var q = Math.max(1, parseInt(document.getElementById('cimgPzas').value, 10) || 1), vig = Math.max(1, parseInt(document.getElementById('cimgVig').value, 10) || 3);
+  var rec = document.getElementById('cimgRec').value; try{ localStorage.setItem('utl_cimg_vig', vig); }catch(e){}
+  var mostrar = (typeof urbMostrarPrecios === 'function') ? urbMostrarPrecios() : true;
+  var grupos = {}, orden = []; cimgSel.forEach(function(r, k){ if(!grupos[r.medida]){ grupos[r.medida] = []; orden.push(r.medida); } grupos[r.medida].push({r:r, k:k}); });
+  var anyPCR = cimgSel.some(function(r){ return r.tipo === 'PCR'; }), anyAGR = cimgSel.some(function(r){ return r.tipo === 'AGR'; });
+  var vend = (document.getElementById('vendorInput') || {}).value || ((window.loggedInUser || {}).nombre || '');
+  var br = 'matriz'; try{ br = getBranch(vend) || 'matriz'; }catch(e){}
+  var info = (typeof RCAL_BRANCH_INFO !== 'undefined' && RCAL_BRANCH_INFO[br]) || {};
+  var hoy = new Date(), fv = new Date(hoy.getTime() + vig * 864e5);
+  var dd = function(d){ return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); };
+  var folio = 'C-' + ('0' + hoy.getDate()).slice(-2) + ('0' + (hoy.getMonth() + 1)).slice(-2) + '-' + ('0' + hoy.getHours()).slice(-2) + ('0' + hoy.getMinutes()).slice(-2);
+  var W = 1080, CARD = 232, GAP = 22, H = 200 + 10 + 150 + 30;
+  orden.forEach(function(m){ H += (orden.length > 1 ? 62 : 0) + grupos[m].length * (CARD + GAP); });
+  H += (anyPCR ? 96 : 0) + 175 + (anyAGR ? 26 : 0);
+  var srcs = ['data:image/png;base64,' + LOGO_B64].concat(cimgSel.map(function(r){ return typeof urbFotoUrl === 'function' ? urbFotoUrl(r) : URB_FOTO_GEN; }));
+  Promise.all(srcs.map(cimgCargar)).then(function(ims){
+    var gen = null;
+    var faltan = ims.slice(1).some(function(x){ return !x; });
+    return (faltan ? cimgCargar(typeof URB_FOTO_GEN !== 'undefined' ? URB_FOTO_GEN : 'llantas/llanta_generica.jpg') : Promise.resolve(null)).then(function(g){ gen = g; return [ims, gen]; });
+  }).then(function(par){
+    var ims = par[0], gen = par[1], cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'), F = '"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif', ROJO = '#e8401c';
+    c.fillStyle = '#f4f4f5'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#151515'; c.fillRect(0, 0, W, 200);
+    if(ims[0]){ var lh = 120, lw = ims[0].width * lh / ims[0].height; c.drawImage(ims[0], 44, 40, lw, lh); }
+    c.fillStyle = '#fff'; c.textAlign = 'right'; c.font = '800 42px ' + F; c.fillText('COTIZACIÓN', W - 48, 96);
+    c.fillStyle = '#a1a1aa'; c.font = '22px ' + F; c.fillText('Folio ' + folio + ' · ' + dd(hoy), W - 48, 136);
+    c.fillStyle = '#151515'; c.fillRect(0, 200, W, 10); c.fillStyle = ROJO;
+    for(var x = -20; x < W; x += 36){ c.beginPath(); c.moveTo(x + 6, 210); c.lineTo(x + 32, 210); c.lineTo(x + 26, 200); c.lineTo(x, 200); c.closePath(); c.fill(); }
+    c.fillStyle = '#fff'; c.fillRect(0, 210, W, 150); c.fillStyle = '#e4e4e7'; c.fillRect(0, 359, W, 1);
+    c.textAlign = 'left'; c.fillStyle = '#18181b'; c.font = '23px ' + F; c.fillText('Cliente', 48, 250);
+    c.font = '700 29px ' + F; c.fillText(cimgFit(c, cli || 'Cotización para nuestro cliente', 560), 48, 288);
+    c.font = '23px ' + F; if(veh) c.fillText(cimgFit(c, veh, 560), 48, 322);
+    c.textAlign = 'right'; c.fillStyle = '#18181b'; c.font = '23px ' + F; c.fillText(orden.length > 1 ? 'Medidas' : 'Medida', W - 48, 250);
+    c.fillStyle = ROJO; c.font = '800 34px ' + F; c.fillText(cimgFit(c, orden.length > 1 ? orden.length + ' medidas' : cimgMed(orden[0]), 420), W - 48, 290);
+    c.fillStyle = '#18181b'; c.font = '23px ' + F; c.fillText(q + (q === 1 ? ' pieza' : ' piezas'), W - 48, 324);
+    var y = 390;
+    orden.forEach(function(m){
+      if(orden.length > 1){ c.textAlign = 'left'; c.fillStyle = ROJO; c.font = '800 30px ' + F; c.fillText(cimgMed(m), 44, y + 34); y += 62; }
+      grupos[m].forEach(function(o){
+        var r = o.r, esRec = String(o.k) === rec, pr = cimgPrecio(r, q), x0 = 40, w = W - 80;
+        c.fillStyle = '#fff'; cimgRR(c, x0, y, w, CARD, 22); c.fill();
+        c.lineWidth = esRec || pr.ac ? 3 : 2; c.strokeStyle = esRec || pr.ac ? ROJO : '#e4e4e7'; c.stroke();
+        if(esRec || pr.ac){ var tg = pr.ac && !esRec ? 'PRECIO ESPECIAL' : 'RECOMENDADA'; c.font = '800 19px ' + F; var tw = c.measureText(tg).width + 32;
+          c.fillStyle = ROJO; cimgRR(c, x0 + w - tw - 28, y - 17, tw, 34, 17); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(tg, x0 + w - 28 - tw / 2, y + 7); }
+        var im = ims[o.k + 1] || gen; if(im){ var s = Math.min(190 / im.width, 190 / im.height); c.drawImage(im, x0 + 28 + (190 - im.width * s) / 2, y + 21 + (190 - im.height * s) / 2, im.width * s, im.height * s); }
+        var tx = x0 + 246, pw = mostrar ? 300 : 40, maxT = w - 246 - pw - 20;
+        c.textAlign = 'left'; c.fillStyle = '#71717a'; c.font = '700 21px ' + F; c.fillText(cimgFit(c, String(r.marca || '').toUpperCase(), maxT), tx, y + 78);
+        c.fillStyle = '#151515'; c.font = '800 31px ' + F; var ln = cimgLineas(c, r.modelo || '', maxT).slice(0, 2);
+        ln.forEach(function(l, i){ c.fillText(cimgFit(c, l, maxT), tx, y + 116 + i * 36); });
+        c.fillStyle = '#52525b'; c.font = '19px ' + F; c.fillText(cimgFit(c, r.catalogo ? 'Sobre pedido · ' + r.medida : (r.desc || r.medida), maxT), tx, y + 128 + ln.length * 36);
+        if(mostrar && pr.u){
+          var px = x0 + w - 28; c.textAlign = 'right';
+          c.fillStyle = '#71717a'; c.font = '19px ' + F; c.fillText('Precio c/u', px, y + 78);
+          c.fillStyle = '#151515'; c.font = '900 46px ' + F; c.fillText(cimgMx(pr.u), px, y + 128);
+          c.fillStyle = ROJO; c.font = '800 22px ' + F; c.fillText(q + (q === 1 ? ' pza: ' : ' pzas: ') + cimgMx(pr.u * q), px, y + 162);
+          if(r.tipo === 'AGR'){ c.fillStyle = '#16a34a'; c.font = '700 17px ' + F; c.fillText('IVA 0%', px, y + 190); }
+        }
+        y += CARD + GAP;
+      });
+    });
+    if(anyPCR){
+      c.fillStyle = '#151515'; cimgRR(c, 40, y, W - 80, 70, 18); c.fill();
+      c.textAlign = 'left'; c.fillStyle = ROJO; c.font = '800 23px ' + F; c.fillText('GRATIS EN LLANTAS DE AUTO', 64, y + 44);
+      c.fillStyle = '#fff'; c.font = '22px ' + F; c.textAlign = 'right'; c.fillText('Montaje · Válvula · Balanceo · Nitrógeno', W - 64, y + 44);
+      y += 96;
+    }
+    c.textAlign = 'left'; c.fillStyle = '#18181b'; c.font = '700 21px ' + F; c.fillText(cimgFit(c, 'Atiende: ' + vend + ' · Sucursal ' + (BRANCH_LABEL[br] || ''), 560), 48, y + 28);
+    c.textAlign = 'right'; c.fillStyle = ROJO; c.fillText('Precios válidos hasta el ' + dd(fv), W - 48, y + 28);
+    c.textAlign = 'left'; c.fillStyle = '#52525b'; c.font = '18px ' + F;
+    var dom = String(info.domicilio || '').toLowerCase().replace(/(^|[\s,(.])([a-záéíóúñ])/g, function(a, b, d){ return b + d.toUpperCase(); });
+    var hor = (info.horarioSemana ? 'Lunes a viernes ' + info.horarioSemana : '') + (info.horarioSabado ? ' · Sábado ' + info.horarioSabado : '') + (info.horarioDomingo ? ' · Domingo ' + info.horarioDomingo : '');
+    var ls = cimgLineas(c, dom + (hor ? ' · ' + hor : ''), W - 96).slice(0, 3);
+    ls.forEach(function(l, i){ c.fillText(l, 48, y + 62 + i * 26); });
+    var yy = y + 62 + ls.length * 26;
+    c.fillText(mostrar ? 'Precios por pieza en pesos mexicanos, IVA incluido. Sujeto a existencia.' : 'Precios a confirmar con tu asesor. Sujeto a existencia.', 48, yy);
+    if(anyAGR) c.fillText('Llantas agrícolas: IVA 0%.', 48, yy + 26);
+    cimgNombre = 'Cotizacion-' + folio + '.png';
+    cv.toBlob(function(b){
+      cimgBlob = b; var pv = document.getElementById('cimgPrev'); pv.src = URL.createObjectURL(b); pv.style.display = 'block';
+      document.getElementById('cimgForm').style.display = 'none'; document.getElementById('cimgActs').style.display = 'block';
+      var sh = false; try{ sh = !!(navigator.canShare && navigator.canShare({files:[new File([b], cimgNombre, {type:'image/png'})]})); }catch(e){}
+      document.getElementById('cimgShare').style.display = sh ? 'block' : 'none';
+    }, 'image/png');
+  });
+}
+function cimgCopiar(){
+  if(!cimgBlob) return;
+  try{ navigator.clipboard.write([new ClipboardItem({'image/png':cimgBlob})]).then(function(){ showToast('✅ Imagen copiada: pégala en WhatsApp con Ctrl + V'); }, function(){ cimgDescargar(); showToast('No se pudo copiar: se descargó la imagen'); }); }
+  catch(e){ cimgDescargar(); }
+}
+function cimgWhats(){
+  if(!cimgBlob) return;
+  var tel = String(document.getElementById('cimgTel').value || '').replace(/\D/g, ''); if(tel.length === 10) tel = '52' + tel;
+  var url = tel ? 'https://web.whatsapp.com/send?phone=' + tel : 'https://web.whatsapp.com/';
+  var pr = null;
+  try{ pr = navigator.clipboard.write([new ClipboardItem({'image/png':cimgBlob})]); }catch(e){ pr = Promise.reject(e); }
+  window.open(url, 'urbWhatsApp');
+  pr.then(function(){ showToast('✅ Imagen copiada: en WhatsApp pega con Ctrl + V y envía'); }, function(){ cimgDescargar(); showToast('No se pudo copiar: se descargó la imagen para adjuntarla'); });
+}
+/* 23/12/2026 (revisión de la minuta): la misma cotización también en PDF (una hoja del tamaño de la imagen). */
+function cimgPdf(){
+  if(!cimgBlob) return;
+  var hacer = function(){
+    var im = new Image();
+    im.onload = function(){
+      try{
+        var J = window.jspdf.jsPDF, w = im.naturalWidth, h = im.naturalHeight;
+        var doc = new J({orientation: h >= w ? 'portrait' : 'landscape', unit: 'px', format: [w, h], hotfixes: ['px_scaling']});
+        var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0);
+        doc.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, w, h);
+        doc.save(cimgNombre.replace(/\.png$/i, '') + '.pdf');
+        showToast('📄 PDF descargado');
+      }catch(e){ alert('No se pudo hacer el PDF: ' + e.message); }
+    };
+    im.src = URL.createObjectURL(cimgBlob);
+  };
+  if(window.jspdf && window.jspdf.jsPDF) return hacer();
+  var sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  sc.onload = hacer; sc.onerror = function(){ alert('No se pudo cargar el generador de PDF. Revisa tu conexión.'); }; document.head.appendChild(sc);
+}
+function cimgDescargar(){ if(!cimgBlob) return; var a = document.createElement('a'); a.href = URL.createObjectURL(cimgBlob); a.download = cimgNombre; document.body.appendChild(a); a.click(); a.remove(); }
+function cimgCompartir(){ if(!cimgBlob) return; try{ navigator.share({files:[new File([cimgBlob], cimgNombre, {type:'image/png'})], title:'Cotización Urbiola Llantas'}).catch(function(){}); }catch(e){} }
+(function(){
+  var btns = document.querySelector('#copyArea .copy-btns'); if(!btns) return;
+  var b = document.createElement('button'); b.className = 'btn-client btn-cimg'; b.type = 'button'; b.innerHTML = '📷 Cotización en imagen'; b.onclick = cimgAbrir;
+  btns.insertBefore(b, btns.firstChild);
+})();
+</script>
+
+<div id="crmOv" onclick="if(event.target===this)crmCerrar()"><div class="crm-pn">
+  <h2>👥 Clientes (CRM) <span onclick="crmCerrar()">✕</span></h2>
+  <input class="q" id="crmQ" placeholder="Buscar por nombre o teléfono" oninput="crmBuscarDeb()">
+  <div style="font-size:12.5px;color:var(--muted,#aaa);margin-bottom:8px">Se llena solo: cada cotización que mandas con el WhatsApp del cliente lo da de alta o lo actualiza.</div>
+  <div id="crmLista">Cargando…</div>
+</div></div>
+<div id="indOv" onclick="if(event.target===this)indCerrar()"><div class="crm-pn">
+  <h2>🏆 Indicador de cotizaciones <span onclick="indCerrar()">✕</span></h2>
+  <div class="ind-ch" id="indCh"></div>
+  <div id="indBody">Cargando…</div>
+</div></div>
+<datalist id="crmDL"></datalist>
+
+<script>
+/* 23/12/2026: CRM, registro de cotizaciones, indicador de vendedores y tablero/semáforo de citas. */
+var CRM_TABLERO = ['MOISES P', 'D ARADILLAS'];      // ven el tablero de citas
+var CRM_INDICADOR = ['JBUM', 'SISTEMAS'];           // ven el indicador de cotizaciones
+function crmYo(){ return String((window.loggedInUser || {}).nombre || '').trim().toUpperCase(); }
+function crmVend(){ try{ return vendedorNombre || (window.loggedInUser || {}).nombre || ''; }catch(e){ return (window.loggedInUser || {}).nombre || ''; } }
+function crmUrlDe(b){ var u = b === 'jacarandas' ? GAS_URL_JACARANDAS : GAS_URL_MATRIZ; return (u && u.indexOf('http') === 0) ? u : ''; }
+function crmBranch(){ try{ return getBranch(crmVend()) || 'matriz'; }catch(e){ return 'matriz'; } }
+function crmUrl(){ return crmUrlDe(crmBranch()); }
+function crmSuc(){ try{ return BRANCH_LABEL[crmBranch()] || 'Matriz'; }catch(e){ return 'Matriz'; } }
+function crmTel(t){ var d = String(t || '').replace(/\D/g, ''); if(d.length === 12 && d.indexOf('52') === 0) d = d.slice(2); return d; }
+function crmPost(body){ var u = crmUrl(); if(!u) return Promise.resolve(null); return fetch(u, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)}).then(function(r){ return r.json(); }).catch(function(){ return null; }); }
+function crmGet(u, qs){ return fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + qs).then(function(r){ return r.json(); }).catch(function(){ return null; }); }
+function crmResumen(sel){ return (sel || []).slice(0, 4).map(function(r){ return r.medida + ' ' + r.marca + ' ' + r.modelo; }).join(' · ') + ((sel || []).length > 4 ? ' (+' + (sel.length - 4) + ')' : ''); }
+function crmLog(tipo, tel, cliente, resumen, piezas, total){
+  var t = crmTel(tel);
+  return crmPost({docType:'cotizacionLog', tipo:tipo, telefono:t.length === 10 ? t : '', cliente:cliente || '', resumen:resumen || '', piezas:piezas || '', total:total || '', vendedor:crmVend(), sucursal:crmSuc()});
+}
+function crmWaUrl(tel, txt){
+  var t = crmTel(tel); if(t.length === 10) t = '52' + t;
+  return 'https://web.whatsapp.com/send?' + (t.length >= 12 ? 'phone=' + t + '&' : '') + (txt ? 'text=' + encodeURIComponent(txt) : '');
+}
+/* ---- 1) Copiar cotización y abrir el chat del cliente ---- */
+function crmPintarCopia(){
+  var ca = document.getElementById('copyArea'); if(!ca || document.getElementById('crmTel')) return;
+  ca.insertAdjacentHTML('beforeend', '<div class="crm-row"><div class="lb">📲 Mandar la cotización directo al WhatsApp del cliente (aunque no tengas guardado su número)</div><input id="crmCli" placeholder="Nombre del cliente (opcional)" autocomplete="off">' +
+    '<input id="crmTel" type="tel" inputmode="tel" maxlength="15" placeholder="WhatsApp del cliente (10 dígitos)" list="crmDL" autocomplete="off" oninput="crmSugerir(this.value)" onchange="crmElegido(this.value)">' +
+    '<button type="button" class="crm-go" onclick="crmCopiarChat()">📲 Copiar y abrir chat del cliente</button></div>');
+}
+var crmSug = {}, crmSugT = null;
+function crmSugerir(v){
+  clearTimeout(crmSugT); var d = crmTel(v);
+  if(d.length < 3) return;
+  crmSugT = setTimeout(function(){
+    var u = crmUrl(); if(!u) return;
+    crmGet(u, 'action=crm&q=' + encodeURIComponent(d)).then(function(j){
+      var dl = document.getElementById('crmDL'); if(!dl || !j) return; crmSug = {};
+      dl.innerHTML = (j.clientes || []).slice(0, 8).map(function(c){ crmSug[c.telefono] = c; return '<option value="' + c.telefono + '">' + escapeHtml(c.nombre || '') + '</option>'; }).join('');
+      crmElegido(v);
+    });
+  }, 350);
+}
+function crmElegido(v){ var c = crmSug[crmTel(v)], n = document.getElementById('crmCli'); if(c && n && !n.value) n.value = c.nombre || ''; }
+function crmCopiarChat(){
+  var txt = buildQuoteText('cliente'); if(!txt){ alert('Selecciona al menos una llanta.'); return; }
+  var tel = crmTel((document.getElementById('crmTel') || {}).value), cli = ((document.getElementById('crmCli') || {}).value || '').trim();
+  if(tel && tel.length !== 10){ alert('El WhatsApp del cliente debe tener 10 dígitos.'); return; }
+  if(cli && txt.indexOf(cli) < 0) txt = 'Hola ' + cli + ', te comparto tu cotización:\n\n' + txt;
+  copyToClipboard(txt);
+  window.open(crmWaUrl(tel, txt), 'urbWhatsApp');
+  var sel = (typeof getSelected === 'function' ? getSelected() : []);
+  crmLog('Texto', tel, cli, crmResumen(sel), sel.length).then(function(j){ if(j && j.nuevo) showToast('👥 Cliente nuevo guardado en el CRM'); });
+}
+if(typeof window.copyQuote === 'function'){
+  var _crmCQ = window.copyQuote;
+  window.copyQuote = function(mode){
+    var r = _crmCQ.apply(this, arguments);
+    try{ var sel = getSelected(); if(sel.length) crmLog('Texto', (document.getElementById('crmTel') || {}).value, ((document.getElementById('crmCli') || {}).value || '').trim(), (mode === 'revendedor' ? '[revendedor] ' : '') + crmResumen(sel), sel.length); }catch(e){}
+    return r;
+  };
+}
+/* imagen / PDF: una por cada vez que se arma la cotización */
+var crmCimgLog = false;
+if(typeof window.cimgAbrir === 'function'){ var _crmCA = window.cimgAbrir; window.cimgAbrir = function(){ crmCimgLog = false; return _crmCA.apply(this, arguments); }; }
+if(typeof window.cimgGenerar === 'function'){
+  var _crmCG = window.cimgGenerar;
+  window.cimgGenerar = function(){
+    var r = _crmCG.apply(this, arguments);
+    try{ if(!crmCimgLog){ crmCimgLog = true; var q = parseInt((document.getElementById('cimgPzas') || {}).value, 10) || ''; crmLog('Imagen', (document.getElementById('cimgTel') || {}).value, (document.getElementById('cimgCli') || {}).value, crmResumen(typeof cimgSel !== 'undefined' ? cimgSel : []), q); } }catch(e){}
+    return r;
+  };
+}
+if(typeof window.urbWaCotizacion === 'function'){
+  var _crmWC = window.urbWaCotizacion;
+  window.urbWaCotizacion = function(){
+    var r = _crmWC.apply(this, arguments);
+    try{
+      var pz = cart.reduce(function(a, it){ return a + (Number(it.cantidad) || 0); }, 0), tot = '';
+      try{ tot = urbTotales(cart.map(urbLinea)).total || ''; }catch(e){}
+      crmLog('Pedido', (document.getElementById('urbPedTel') || {}).value || (document.getElementById('cartClienteWhatsapp') || {}).value, (document.getElementById('cartClienteNombre') || {}).value, crmResumen(cart), pz, tot);
+    }catch(e){}
+    return r;
+  };
+}
+/* ---- 2) Clientes (CRM) ---- */
+function crmAbrir(){ document.getElementById('crmOv').style.display = 'flex'; document.getElementById('crmQ').value = ''; crmBuscar(); }
+function crmCerrar(){ document.getElementById('crmOv').style.display = 'none'; }
+var crmBT = null; function crmBuscarDeb(){ clearTimeout(crmBT); crmBT = setTimeout(crmBuscar, 300); }
+var crmLst = [];
+function crmBuscar(){
+  var q = document.getElementById('crmQ').value.trim(), el = document.getElementById('crmLista');
+  var ramas = (typeof urbVeTodo === 'function' && urbVeTodo()) ? ['matriz', 'jacarandas'] : [crmBranch()], vistos = {};
+  Promise.all(ramas.map(function(b){ var u = crmUrlDe(b); if(!u || vistos[u]) return Promise.resolve(null); vistos[u] = 1; return crmGet(u, 'action=crm&q=' + encodeURIComponent(q)); })).then(function(rs){
+    crmLst = [].concat.apply([], rs.map(function(j){ return (j && j.clientes) || []; }));
+    if(!crmLst.length){ el.innerHTML = '<div style="color:var(--muted,#aaa);padding:12px 0">' + (q ? 'No hay clientes con "' + escapeHtml(q) + '".' : 'Todavía no hay clientes. Se dan de alta solos al mandar una cotización con su WhatsApp.') + '</div>'; return; }
+    el.innerHTML = crmLst.map(function(c, i){
+      return '<div class="crm-it"><div class="t">' + escapeHtml(c.nombre || '(sin nombre)') + ' · 📞 ' + escapeHtml(c.telefono) + '</div>' +
+        '<div class="d">' + c.cotizaciones + ' cotización(es) · último contacto ' + escapeHtml(c.ultimo) + ' · ' + escapeHtml(c.vendedor) + (c.sucursal ? ' · ' + escapeHtml(c.sucursal) : '') + ' · alta ' + escapeHtml(String(c.alta).slice(0, 10)) + '</div>' +
+        (c.ultima ? '<div class="d">🛞 ' + escapeHtml(c.ultima) + '</div>' : '') +
+        '<div class="a"><button onclick="crmChat(' + i + ')">💬 Abrir chat</button><button onclick="crmUsar(' + i + ')">📋 Usar para cotizar</button></div></div>';
+    }).join('');
+  });
+}
+function crmChat(i){ var c = crmLst[i]; if(c) window.open(crmWaUrl(c.telefono, ''), 'urbWhatsApp'); }
+function crmUsar(i){
+  var c = crmLst[i]; if(!c) return; crmCerrar(); crmPintarCopia();
+  var t = document.getElementById('crmTel'), n = document.getElementById('crmCli'); if(t) t.value = c.telefono; if(n) n.value = c.nombre || '';
+  showToast('Elige las llantas y toca "Copiar y abrir chat del cliente"');
+}
+/* ---- 3) Indicador de cotizaciones (solo JBUM y SISTEMAS) ---- */
+function indPuede(){ return CRM_INDICADOR.indexOf(crmYo()) >= 0; }
+var indPer = 'semana';
+function indAbrir(){ if(!indPuede()) return; document.getElementById('indOv').style.display = 'flex'; indPintar(); }
+function indCerrar(){ document.getElementById('indOv').style.display = 'none'; }
+function indRango(p){
+  var hoy = citasHoy(), t = new Date(hoy + 'T12:00:00');
+  if(p === 'hoy') return [hoy, hoy];
+  if(p === 'semana'){ var dw = (t.getDay() + 6) % 7; return [citasMas(hoy, -dw), citasMas(hoy, 6 - dw)]; }
+  if(p === 'mes') return [hoy.slice(0, 8) + '01', hoy];
+  if(p === 'mespas'){ var d = new Date(hoy.slice(0, 8) + '01T12:00:00'); d.setDate(0); var fin = d.toISOString().slice(0, 10); return [fin.slice(0, 8) + '01', fin]; }
+  return [hoy, hoy];
+}
+function indPintar(){
+  var P = [['hoy','Hoy'], ['semana','Esta semana'], ['mes','Este mes'], ['mespas','Mes pasado']];
+  document.getElementById('indCh').innerHTML = P.map(function(x){ return '<button class="' + (indPer === x[0] ? 'on' : '') + '" onclick="indPer=\'' + x[0] + '\';indPintar()">' + x[1] + '</button>'; }).join('');
+  var r = indRango(indPer), el = document.getElementById('indBody'); el.innerHTML = 'Cargando…';
+  var vistos = {};
+  Promise.all(['matriz', 'jacarandas'].map(function(b){ var u = crmUrlDe(b); if(!u || vistos[u]) return Promise.resolve(null); vistos[u] = 1; return crmGet(u, 'action=cotResumen&desde=' + r[0] + '&hasta=' + r[1]); })).then(function(rs){
+    var por = {};
+    var base = (typeof VENDOR_BRANCH !== 'undefined' ? Object.keys(VENDOR_BRANCH) : []).concat(typeof WILDCARD_VENDORS !== 'undefined' ? WILDCARD_VENDORS : []);
+    base.forEach(function(v){ if(CRM_INDICADOR.indexOf(String(v).toUpperCase()) < 0) por[v] = {vendedor:v, sucursal:(typeof VENDOR_BRANCH !== 'undefined' && VENDOR_BRANCH[v]) ? BRANCH_LABEL[VENDOR_BRANCH[v]] : 'Ambas', total:0, texto:0, imagen:0, pdf:0, pedido:0, conTel:0, nuevos:0}; });
+    rs.forEach(function(j){ ((j && j.vendedores) || []).forEach(function(o){
+      if(CRM_INDICADOR.indexOf(String(o.vendedor).toUpperCase()) >= 0) return;
+      var a = por[o.vendedor] = por[o.vendedor] || {vendedor:o.vendedor, sucursal:o.sucursal, total:0, texto:0, imagen:0, pdf:0, pedido:0, conTel:0, nuevos:0};
+      ['total','texto','imagen','pdf','pedido','conTel','nuevos'].forEach(function(k){ a[k] += Number(o[k]) || 0; });
+    }); });
+    var L = Object.keys(por).map(function(k){ return por[k]; }).sort(function(a, b){ return b.total - a.total || (a.vendedor < b.vendedor ? -1 : 1); });
+    var max = Math.max.apply(null, L.map(function(x){ return x.total; }).concat([1])), n = L.length, tot = L.reduce(function(a, x){ return a + x.total; }, 0);
+    var top = n > 3 ? 3 : 1, bot = n > 3 ? 3 : 0;
+    el.innerHTML = '<div style="font-size:12.5px;color:var(--muted,#aaa);margin-bottom:6px">Del ' + citasFechaTxt(r[0]) + ' al ' + citasFechaTxt(r[1]) + ' · ' + tot + ' cotizaciones en total · ambas sucursales</div>' +
+      '<table class="ind-t"><tr><th>Vendedor</th><th>Sucursal</th><th>Texto</th><th>Imagen / PDF</th><th>Desde pedido</th><th>Clientes nuevos</th><th>Total</th></tr>' +
+      L.map(function(x, i){
+        var cls = (x.total > 0 && i < top) ? 'mas' : ((bot && i >= n - bot) ? 'menos' : '');
+        var tag = cls === 'mas' ? '<span class="ind-tag" style="background:#16a34a;color:#fff">MÁS</span>' : (cls === 'menos' ? '<span class="ind-tag" style="background:#dc2626;color:#fff">MENOS</span>' : '');
+        return '<tr class="' + cls + '"><td><b>' + escapeHtml(x.vendedor) + '</b>' + tag + '<div class="ind-bar" style="width:' + Math.round(100 * x.total / max) + '%;background:' + (cls === 'menos' ? '#dc2626' : '#16a34a') + '"></div></td><td>' + escapeHtml(x.sucursal || '') + '</td><td>' + x.texto + '</td><td>' + (x.imagen + x.pdf) + '</td><td>' + x.pedido + '</td><td>' + x.nuevos + '</td><td><b>' + x.total + '</b></td></tr>';
+      }).join('') + '</table>' +
+      '<div style="font-size:11.5px;color:var(--muted,#aaa);margin-top:8px">Cuenta cada cotización enviada: copiar cotización (texto), cotización en imagen o PDF y "Mandar cotización por WhatsApp" desde el pedido.</div>';
+  });
+}
+/* ---- 4) Citas: semáforo y tablero ---- */
+function ctSem(n){
+  if(n >= 21) return ['#ef4444', '#fff', 'Rojo'];
+  if(n >= 17) return ['#fb923c', '#111', 'Naranja'];
+  if(n >= 13) return ['#facc15', '#111', 'Amarillo'];
+  if(n >= 7) return ['#86efac', '#111', 'Verde claro'];
+  if(n >= 4) return ['#16a34a', '#fff', 'Verde'];
+  return ['#334155', '#e2e8f0', ''];
+}
+function ctSemHtml(n){ var c = ctSem(n); return '<span class="ct-sem" style="background:' + c[0] + ';color:' + c[1] + '">' + n + '</span>'; }
+function ctLeyenda(){ return '<div class="ct-leg">Semáforo: ' + [[4,'4-6'], [7,'7-12'], [13,'13-16'], [17,'17-20'], [21,'21+']].map(function(x){ var c = ctSem(x[0]); return '<span class="ct-sem" style="background:' + c[0] + ';color:' + c[1] + '">' + x[1] + '</span>'; }).join(' ') + '</div>'; }
+function ctActivas(c){ return !/Cancelada/.test(c.status); }
+function ctLunes(iso){ var t = new Date(iso + 'T12:00:00'); return citasMas(iso, -((t.getDay() + 6) % 7)); }
+function citasGetAmbas(desde, hasta){
+  var vistos = {};
+  return Promise.all(['matriz', 'jacarandas'].map(function(b){
+    var u = citasUrlDe(b); if(!u || vistos[u]) return Promise.resolve([]); vistos[u] = 1;
+    return crmGet(u, 'action=citas&desde=' + desde + '&hasta=' + hasta).then(function(j){ return (j && j.citas) || []; });
+  })).then(function(ls){ return [].concat.apply([], ls); });
+}
+/* franja de la semana (con semáforo por día y total de la semana) arriba de la agenda */
+if(typeof window.citasPintarAgenda === 'function'){
+  var _ctPA = window.citasPintarAgenda;
+  window.citasPintarAgenda = function(){
+    var r = _ctPA.apply(this, arguments);
+    try{
+      var lun = ctLunes(citasDia || citasHoy()), dom = citasMas(lun, 6), body = document.getElementById('citasBody');
+      var box = document.createElement('div'); box.id = 'ctWeek'; box.innerHTML = '<div style="font-size:12px;color:var(--muted,#aaa)">Cargando semana…</div>';
+      var lbl = body.querySelector('.ct-lbl'); if(lbl) body.insertBefore(box, lbl); else body.prepend(box);
+      citasGet(lun, dom).then(function(ls){
+        var cnt = {}, tot = 0; ls.filter(ctActivas).forEach(function(c){ cnt[c.fecha] = (cnt[c.fecha] || 0) + 1; tot++; });
+        var dias = []; for(var k = 0; k < 7; k++) dias.push(citasMas(lun, k));
+        box.innerHTML = '<div class="ct-week">' + dias.map(function(d){ return '<div class="dw' + (d === citasDia ? ' on' : '') + '" onclick="citasSetDia(\'' + d + '\')"><b>' + citasFechaTxt(d).slice(0, 9) + '</b>' + ctSemHtml(cnt[d] || 0) + '</div>'; }).join('') + '</div>' +
+          '<div style="font-size:12.5px;margin-bottom:4px">Semana: ' + ctSemHtml(tot) + ' citas</div>';
+      });
+    }catch(e){ console.error(e); }
+    return r;
+  };
+}
+function ctPuedeTablero(){ return CRM_TABLERO.indexOf(crmYo()) >= 0; }
+function ctTabBtn(){
+  var tabs = document.querySelector('#citasPanel .ct-tabs'); if(!tabs) return;
+  var b = document.getElementById('ctTabTb');
+  if(ctPuedeTablero() && !b){ tabs.insertAdjacentHTML('beforeend', '<button type="button" id="ctTabTb" onclick="citasTab(\'tb\')">📊 Tablero</button>'); }
+  else if(!ctPuedeTablero() && b) b.remove();
+}
+if(typeof window.citasTab === 'function'){
+  var _ctT = window.citasTab;
+  window.citasTab = function(v){
+    ctTabBtn();
+    var b = document.getElementById('ctTabTb'); if(b) b.classList.toggle('on', v === 'tb');
+    if(v !== 'tb') return _ctT.apply(this, arguments);
+    if(!ctPuedeTablero()) return _ctT.call(this, 'ag');
+    citasVista = 'tb'; document.getElementById('ctTabAg').classList.remove('on'); document.getElementById('ctTabNu').classList.remove('on');
+    ctTablero();
+  };
+}
+var ctTbPer = 'semana';
+function ctTablero(){
+  var hoy = citasHoy(), lun = ctLunes(hoy), r;
+  if(ctTbPer === 'proxima') r = [citasMas(lun, 7), citasMas(lun, 13)];
+  else if(ctTbPer === 'mes'){ var t = new Date(hoy.slice(0, 8) + '01T12:00:00'); t.setMonth(t.getMonth() + 1); t.setDate(0); r = [hoy.slice(0, 8) + '01', t.toISOString().slice(0, 10)]; }
+  else r = [lun, citasMas(lun, 6)];
+  var b = document.getElementById('citasBody');
+  b.innerHTML = '<div class="ind-ch">' + [['semana','Esta semana'], ['proxima','Próxima semana'], ['mes','Este mes']].map(function(x){ return '<button class="' + (ctTbPer === x[0] ? 'on' : '') + '" onclick="ctTbPer=\'' + x[0] + '\';ctTablero()">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="ct-lbl">Del ' + citasFechaTxt(r[0]) + ' al ' + citasFechaTxt(r[1]) + ' · ambas sucursales</div>' + ctLeyenda() + '<div id="ctTbBody">Cargando…</div>';
+  citasGetAmbas(r[0], r[1]).then(function(ls){
+    var el = document.getElementById('ctTbBody'); if(!el) return;
+    var dias = [], d = r[0]; while(d <= r[1]){ dias.push(d); d = citasMas(d, 1); }
+    var c = {}, sem = {}, st = {Pendiente:0, Confirmada:0, Atendida:0, 'No asistió':0, Cancelada:0}, rec = 0, futuras = 0;
+    ls.forEach(function(x){
+      var k = String(x.status || 'Pendiente'); st[k] = (st[k] || 0) + 1;
+      if(!ctActivas(x)) return;
+      var s = x.sucursal === 'Jacarandas' ? 'J' : 'M', w = ctLunes(x.fecha);
+      c[x.fecha + s] = (c[x.fecha + s] || 0) + 1; sem[w + s] = (sem[w + s] || 0) + 1;
+      if(/Pendiente|Confirmada/.test(k) && x.fecha >= hoy){ futuras++; if(x.recordado) rec++; }
+    });
+    var asis = st.Atendida + st['No asistió'];
+    var h = '<div class="ct-kpi"><div><b>' + ls.filter(ctActivas).length + '</b>citas</div><div><b>' + st.Atendida + '</b>atendidas</div><div><b>' + st['No asistió'] + '</b>no asistieron</div>' +
+      '<div><b>' + (asis ? Math.round(100 * st.Atendida / asis) + '%' : '—') + '</b>asistencia</div><div><b>' + rec + ' / ' + futuras + '</b>con recordatorio</div><div><b>' + st.Cancelada + '</b>canceladas</div></div>';
+    h += '<table class="ct-tab-t"><tr><th>Día</th><th>Matriz</th><th>Jacarandas</th><th>Total</th></tr>';
+    var semAnt = '';
+    dias.forEach(function(dd){
+      var w = ctLunes(dd);
+      if(semAnt && w !== semAnt) h += ctFilaSemana(semAnt, sem);
+      semAnt = w;
+      var m = c[dd + 'M'] || 0, j = c[dd + 'J'] || 0;
+      h += '<tr' + (dd === hoy ? ' style="outline:2px solid #3b82f6"' : '') + '><td>' + citasFechaTxt(dd) + '</td><td>' + ctSemHtml(m) + '</td><td>' + ctSemHtml(j) + '</td><td>' + ctSemHtml(m + j) + '</td></tr>';
+    });
+    if(semAnt) h += ctFilaSemana(semAnt, sem);
+    el.innerHTML = h + '</table><div style="font-size:11.5px;color:var(--muted,#aaa);margin-top:8px">Las canceladas no cuentan en el semáforo. Cupo: ' + citasCupo + ' citas por horario de 30 min en cada sucursal.</div>';
+  });
+}
+function ctFilaSemana(w, sem){ var m = sem[w + 'M'] || 0, j = sem[w + 'J'] || 0; return '<tr style="font-weight:800"><td>Semana del ' + citasFechaTxt(w).slice(4) + '</td><td>' + ctSemHtml(m) + '</td><td>' + ctSemHtml(j) + '</td><td>' + ctSemHtml(m + j) + '</td></tr>'; }
+/* pinta los campos del CRM en "Copiar cotización" cuando aparece */
+setInterval(crmPintarCopia, 1500); setTimeout(crmPintarCopia, 800);
 </script>
 </body>
 </html>
