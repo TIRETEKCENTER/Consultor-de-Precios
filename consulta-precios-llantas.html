@@ -8874,7 +8874,7 @@ document.addEventListener('DOMContentLoaded', function(){
       recarga directo desde la red ("?__ver="), así nunca se queda en un ciclo.
    Se revisa: al abrir, cada 5 minutos, al volver a la app y con el botón "Buscar actualización".
    El modo sin internet sigue igual: sw.js abre la última copia guardada. */
-var APP_VERSION = '28/12/2026 19:25';
+var APP_VERSION = '29/12/2026 10:42';
 var APP_CACHE_NAME = 'utl-v5';
 var APP_PAGE_FILE = 'consulta-precios-llantas.html';
 (function(){
@@ -9798,8 +9798,18 @@ function urbFotoMed(med){ var t = String(med || '').toUpperCase().replace(/^(LT|
   return n ? n + (/\dC\b/.test(t.replace(/\s+/g, '')) ? 'c' : '') : ''; }
 var urbFotoSet = null;
 function urbFotoTiene(n){ if(!urbFotoIdx || !urbFotoIdx.fotos) return false; if(!urbFotoSet || urbFotoSet._n !== urbFotoIdx.fotos.length){ urbFotoSet = {}; urbFotoIdx.fotos.forEach(function(x){ urbFotoSet[x] = 1; }); urbFotoSet._n = urbFotoIdx.fotos.length; } return !!urbFotoSet[n]; }
-function urbFotoUrl(r){ var s = urbFotoSlug(r.marca, r.modelo); if(!s) return URB_FOTO_GEN;
-  var m = urbFotoMed(r.medida); if(m && urbFotoTiene(s + '__' + m)) return URB_FOTO_DIR + s + '__' + m + '.jpg';   /* 28/12/2026: foto de esa medida */
+/* 29/12/2026: equivalencias de foto (llantas/alias.json): nombre recortado en Alpha -> foto existente. */
+var urbFotoAlias = {};
+function urbFotoBase(s){ return (s && !urbFotoTiene(s) && urbFotoAlias[s]) ? urbFotoAlias[s] : s; }
+function urbFotoAcc(r){ var t = String(r && r.tipo || '').toUpperCase(); if(t === 'CORBATA') return 'accesorio_corbata'; if(t !== 'CAMARA') return '';
+  var d = (String(r.desc || '') + ' ' + String(r.modelo || '')).toUpperCase(), m = String(r.medida || '').toUpperCase().trim();
+  if(/\bTR4\b|JS87/.test(d) || /^(\d\.\d\d|\d{2,3}\/\d{2})(\/\d\.\d\d)?-\d{2}$/.test(m) && parseFloat(m) < 5) return 'accesorio_camara_moto';
+  if(/\bTR13\b/.test(d) || /^[A-Z]R1\d$/.test(m)) return 'accesorio_camara_auto';
+  return 'accesorio_camara_camion'; }   /* 29/12/2026: cámaras y corbatas, una foto por tipo */
+function urbFotoUrl(r){ var ac = urbFotoAcc(r); if(ac && urbFotoTiene(ac)) return URB_FOTO_DIR + ac + '.jpg';
+  var s = urbFotoSlug(r.marca, r.modelo); if(!s) return URB_FOTO_GEN;
+  var m = urbFotoMed(r.medida); if(m && urbFotoTiene(s + '__' + m)) return URB_FOTO_DIR + s + '__' + m + '.jpg';
+  s = urbFotoBase(s); if(m && urbFotoTiene(s + '__' + m)) return URB_FOTO_DIR + s + '__' + m + '.jpg';   /* 28/12/2026: foto de esa medida */
   return URB_FOTO_DIR + s + '.jpg'; }
 function urbFotoErr(img){ img.onerror = null; img.src = URB_FOTO_GEN; img.setAttribute('data-gen', '1'); }
 /* 23/12/2026: "candado" — mientras carga ya se ve la genérica (de fondo); si una foto visible no llega en 5 s, se queda la genérica. */
@@ -9833,7 +9843,7 @@ function urbFotoFaltan(){
   (datos || []).concat(typeof catalogoDatos !== 'undefined' ? catalogoDatos : []).forEach(function(r){
     if(typeof esFamilia === 'function' && esFamilia(r)) return;
     var sl = urbFotoSlug(r.marca, r.modelo); if(!sl || vistos[sl]) return; vistos[sl] = 1;
-    if(!tiene[sl]) out.push({marca:r.marca, modelo:r.modelo, archivo:sl + '.jpg'});
+    if(!tiene[sl] && !(urbFotoAlias[sl] && tiene[urbFotoAlias[sl]])) out.push({marca:r.marca, modelo:r.modelo, archivo:sl + '.jpg'});
   });
   return out;
 }
@@ -9858,13 +9868,15 @@ function urbFotoVerFaltan(){
   ov.addEventListener('click', function f(){ ov.querySelector('img').style.display = ''; ov.removeEventListener('click', f); });
 }
 try{ fetch(URB_FOTO_DIR + 'indice.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.fotos) urbFotoIdx = j; urbFotoAviso(); }).catch(function(){}); }catch(e){}
+try{ fetch(URB_FOTO_DIR + 'alias.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.alias){ urbFotoAlias = j.alias; urbFotoAviso(); try{ if(typeof lastResults !== 'undefined' && lastResults.length && typeof renderResults === 'function') renderResults(); }catch(e){} } }).catch(function(){}); }catch(e){}
 if(typeof window.renderResults === 'function'){ var _urbRRf = window.renderResults; window.renderResults = function(){ var r = _urbRRf.apply(this, arguments); urbFotoAviso(); return r; }; }
 if(typeof window.renderCard === 'function'){
   var _urbRC3 = window.renderCard;
   window.renderCard = function(id, r){
     var html = _urbRC3.apply(this, arguments);
     try{
-      if(!r || (typeof esFamilia === 'function' && esFamilia(r))) return html;
+      if(!r) return html;
+      if(typeof esFamilia === 'function' && esFamilia(r)){ var sf = urbFotoAcc(r) || urbFotoBase(urbFotoSlug(r.marca, r.modelo)); if(!sf || !urbFotoTiene(sf)) return html; }   /* 29/12/2026: rines (y accesorios) con foto propia */
       var t = document.createElement('template'); t.innerHTML = html;
       var ic = t.content.querySelector('.card-icon'); if(!ic) return html;
       var alt = escapeHtml(String(r.marca || '') + ' ' + String(r.modelo || ''));
