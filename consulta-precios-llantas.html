@@ -8874,7 +8874,7 @@ document.addEventListener('DOMContentLoaded', function(){
       recarga directo desde la red ("?__ver="), así nunca se queda en un ciclo.
    Se revisa: al abrir, cada 5 minutos, al volver a la app y con el botón "Buscar actualización".
    El modo sin internet sigue igual: sw.js abre la última copia guardada. */
-var APP_VERSION = '29/12/2026 10:42';
+var APP_VERSION = '29/12/2026 10:57';
 var APP_CACHE_NAME = 'utl-v5';
 var APP_PAGE_FILE = 'consulta-precios-llantas.html';
 (function(){
@@ -9867,8 +9867,8 @@ function urbFotoVerFaltan(){
   ov.style.display = 'flex';
   ov.addEventListener('click', function f(){ ov.querySelector('img').style.display = ''; ov.removeEventListener('click', f); });
 }
-try{ fetch(URB_FOTO_DIR + 'indice.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.fotos) urbFotoIdx = j; urbFotoAviso(); }).catch(function(){}); }catch(e){}
-try{ fetch(URB_FOTO_DIR + 'alias.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.alias){ urbFotoAlias = j.alias; urbFotoAviso(); try{ if(typeof lastResults !== 'undefined' && lastResults.length && typeof renderResults === 'function') renderResults(); }catch(e){} } }).catch(function(){}); }catch(e){}
+try{ fetch(URB_FOTO_DIR + 'indice.json?__ver=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.fotos) urbFotoIdx = j; urbFotoAviso(); }).catch(function(){}); }catch(e){}
+try{ fetch(URB_FOTO_DIR + 'alias.json?__ver=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if(j && j.alias){ urbFotoAlias = j.alias; urbFotoAviso(); try{ if(typeof lastResults !== 'undefined' && lastResults.length && typeof renderResults === 'function') renderResults(); }catch(e){} } }).catch(function(){}); }catch(e){}
 if(typeof window.renderResults === 'function'){ var _urbRRf = window.renderResults; window.renderResults = function(){ var r = _urbRRf.apply(this, arguments); urbFotoAviso(); return r; }; }
 if(typeof window.renderCard === 'function'){
   var _urbRC3 = window.renderCard;
