@@ -2332,7 +2332,7 @@ $("barra").hidden=true;
 
 /* ======================= conexión con Google (Apps Script) ======================= */
 const API_URL="https://script.google.com/macros/s/AKfycbw45mEIhbFIdAOrdKNnM1H8qkvZ3_Xkt7QAgdZh4WHrDxFQdTNoVsxEj6GSBU652cv-/exec";
-const APP_VERSION="31/12/2026 13:00";
+const APP_VERSION="31/12/2026 13:32";
 const PRUEBAS=false;
 async function api(accion, datos){
   let r;
@@ -2581,15 +2581,8 @@ async function revisarVersion(){
 setInterval(()=>{ if(!document.hidden) revisarVersion(); },10*60*1000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) revisarVersion(); });
 
-/* Liberación: la app real abre a partir del sábado 2 de enero de 2027 (Sistemas puede verla antes con ?vista=sistemas). */
-const LIBERACION=new Date(2027,0,2).getTime();
 (async function init(){
   revisarVersion();
-  if(Date.now()<LIBERACION && !/[?&]vista=sistemas\b/.test(location.search)){
-    document.querySelectorAll("img[data-logo]").forEach(i=>i.src=LOGO_DATA);
-    document.body.innerHTML=`<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif;background:#111115;color:#fff;text-align:center"><div><img src="${LOGO_DATA}" alt="Urbiola" style="max-width:220px;background:#fff;border-radius:10px;padding:8px"><h1 style="font-size:24px;margin:20px 0 8px">Revisión de camionetas</h1><p style="font-size:17px;margin:0;opacity:.85">Disponible a partir del sábado 2 de enero de 2027.</p></div></div>`;
-    return;
-  }
   document.querySelectorAll("img[data-logo]").forEach(i=>i.src=LOGO_DATA);
   if(!API_URL || API_URL.indexOf("PEGA_AQUI")===0){ mostrarLogin("Falta configurar la conexión con el Google Sheet (API_URL). Avisa a Sistemas."); $("lg-ok").disabled=true; return; }
   const c=lsGet("cam_clave");
